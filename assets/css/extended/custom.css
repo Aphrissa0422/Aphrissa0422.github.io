@@ -485,3 +485,82 @@ body:not(.list)::before {
     opacity: .14;
   }
 }
+
+/* ===== 头部搜索框 ===== */
+.header {
+  z-index: 100;
+}
+
+.header-search {
+  position: relative;
+  margin-left: 14px;
+  align-self: center;
+}
+
+#hsearch-input {
+  width: 132px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  font-size: .8rem;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  outline: none;
+  transition: width .25s ease, border-color .2s ease;
+}
+
+#hsearch-input:focus {
+  width: 200px;
+  border-color: var(--secondary);
+}
+
+.hsearch-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-height: 320px;
+  line-height: 1.45;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+  z-index: 120;
+}
+
+.hsearch-results li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hsearch-results a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: .84rem;
+}
+
+.hsearch-results a:hover {
+  background: var(--entry);
+}
+
+.hsearch-results .hs-empty {
+  padding: 8px 10px;
+  color: var(--secondary);
+  font-size: .8rem;
+}
+
+@media (max-width: 1100px) {
+  .header-search {
+    display: none;
+  }
+}

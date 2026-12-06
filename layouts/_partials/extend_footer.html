@@ -198,3 +198,51 @@
     if (location.hash === '#search') open();
   })();
 </script>
+
+<script>
+  (function () {
+    var input = document.getElementById('hsearch-input');
+    var list = document.getElementById('hsearch-results');
+    if (!input || !list) return;
+
+    var data = null, loading = false;
+
+    function load(cb) {
+      if (data) return cb();
+      if (loading) return;
+      loading = true;
+      fetch('/index.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { data = d; loading = false; cb(); })
+        .catch(function () { loading = false; });
+    }
+
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      if (!q) { list.hidden = true; return; }
+      var hits = (data || []).filter(function (it) {
+        return (it.title || '').toLowerCase().indexOf(q) >= 0 ||
+               (it.content || '').toLowerCase().indexOf(q) >= 0;
+      }).slice(0, 8);
+      list.innerHTML = hits.length
+        ? hits.map(function (it) { return '<li><a href="' + it.permalink + '">' + it.title + '</a></li>'; }).join('')
+        : '<li class="hs-empty">没有找到</li>';
+      list.hidden = false;
+    }
+
+    input.addEventListener('focus', function () { load(render); });
+    input.addEventListener('input', function () { load(render); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var a = list.querySelector('a');
+        if (a) location.href = a.getAttribute('href');
+      } else if (e.key === 'Escape') {
+        list.hidden = true;
+        input.blur();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.header-search')) list.hidden = true;
+    });
+  })();
+</script>
