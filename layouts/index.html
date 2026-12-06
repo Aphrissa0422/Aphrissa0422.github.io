@@ -67,7 +67,18 @@
     }
   }
   /* 主题按钮回到栏内 */
-  .landing-bar #theme-toggle{position:static;margin:0;}
+  .landing-bar #theme-toggle{
+    position:static;
+    margin:0;
+    width:30px;
+    height:30px;
+    border:0;
+    background:transparent;
+    border-radius:50%;
+    font-size:1rem;
+    color:var(--fg);
+    cursor:pointer;
+  }
 
   /* 首页搜索浮层 */
   .gsearch{
@@ -117,14 +128,19 @@
     position:fixed;
     top:0; left:0; right:0;
     z-index:6;
+  }
+  .lb-inner{
     display:flex;
     align-items:center;
-    gap:22px;
-    padding:14px 24px;
+    gap:24px;
+    max-width:1072px;
+    margin:0 auto;
+    padding:0 24px;
+    height:60px;
     box-sizing:border-box;
   }
   .lb-logo{
-    font-size:1.35rem;
+    font-size:24px;
     font-weight:700;
     color:var(--fg);
     text-decoration:none;
@@ -137,7 +153,7 @@
     gap:10px;
   }
   .lb-search{
-    width:150px;
+    width:132px;
     height:32px;
     box-sizing:border-box;
     padding:0 14px;
@@ -157,7 +173,7 @@
     right:auto !important;
     left:auto !important;
     bottom:auto !important;
-    margin-left:10px;
+    margin-left:auto;
     max-width:none;
   }
   .lb-right + *{margin-left:0;}
@@ -395,7 +411,9 @@
   <div class="bg"></div>
 
   <header class="landing-bar">
+    <div class="lb-inner">
     <a class="lb-logo" href="{{ "" | relURL }}">Aphrissa's Blog</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
     <nav class="entry-nav">
       {{- range site.Menus.main }}
       <a href="{{ .URL | relURL }}">{{ .Name }}</a>
@@ -403,7 +421,7 @@
     </nav>
     <div class="lb-right">
       <button id="lb-search" class="lb-search" type="button">搜索…</button>
-      <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
+    </div>
     </div>
   </header>
 
