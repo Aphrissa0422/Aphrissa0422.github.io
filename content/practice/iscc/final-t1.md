@@ -15,7 +15,29 @@ summary: "RSA e=3 的 PKCS#1 v1.5 验签，没校验填充串是不是全 0xFF�
 
 以下为服务端验签源码（明文公开，请仔细分析其漏洞）：
 
-> 验签源码与 `n` 参数在原文里是代码块，粘贴时没带过来，待补。
+```python
+def verify(signature, n, e, target):
+    # ---- 步骤1：用公钥解出 EM = signature^e mod n ----
+    keylen = (n.bit_length() + 7) // 8
+    em = pow(signature, e, n)
+    em_bytes = em.to_bytes(keylen, 'big')
+
+    # ---- 步骤2：校验 PKCS#1 v1.5 格式 ----
+    # 2a) 开头必须是 0x00 0x01（块类型 01，用于签名）
+    if em_bytes[:2] != b'\x00\x01':
+        return False
+
+    # 2b) 定位 0x00 分隔符，其后应为 DigestInfo
+    asn1 = sha256_der(target)             # DER 编码的目标消息摘要
+    idx = em_bytes.find(b'\x00' + asn1)   # 找 "00 || DigestInfo"
+    if idx < 2:                            # 分隔符必须在开头标记之后
+        return False
+
+    # ---- 2c) 返回结果 ----
+    return True
+```
+
+> 参数 `n` 待补（原文为代码块，未带过来）。
 
 **说明**：标准 PKCS#1 v1.5 中，`2a` 标记与分隔符 `0x00` 之间的"填充串 PS"应为 `0xFF...FF`，但本实现并未对该填充串做任何校验（是否为 `0xFF`、长度是否足够）。
 
