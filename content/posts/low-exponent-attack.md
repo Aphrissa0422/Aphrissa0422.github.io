@@ -5,7 +5,7 @@ draft: false
 tags: ["RSA", "低加密指数", "学习笔记"]
 categories: ["学习笔记"]
 math: true
-summary: "众所周知，我们解RSA的核心就是找到 p，q ，然后求解 \varphi(n) 来求逆元得到 d ，最后用求解公式反解密文"
+summary: "当 e 很小、明文又不太长时，m 的 e 次方可能还不到 n，直接开方就能还原明文。"
 ---
 
 ## 1.数学基础
