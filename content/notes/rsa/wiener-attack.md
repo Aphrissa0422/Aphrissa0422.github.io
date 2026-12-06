@@ -77,7 +77,7 @@ $$\left| \frac{e}{n} - \frac{k}{d} \right| = \frac{3}{\sqrt{N}}$$
 
 很遗憾，这次 python 非常飞舞，并没有一个能求连分数展开的函数。
 
-所以关于这个连分数的所有内容都要自己手搓。
+所以关于这个[连分数](/notes/python-tools/handmade-math/continued-fraction/)的所有内容都要自己手搓。
 
 维纳攻击分为以下几个步骤。
 

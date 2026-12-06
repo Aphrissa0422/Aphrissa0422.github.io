@@ -41,6 +41,6 @@ def convergents(cf):
     yield n1, d1
 ```
 
-上次维纳攻击的时候用到现在居然想不起来了。
+上次[维纳攻击](/notes/rsa/wiener-attack/)的时候用到现在居然想不起来了。
 
 还是要多多复习啊。
