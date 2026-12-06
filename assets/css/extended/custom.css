@@ -167,7 +167,7 @@ body::before {
   inset: 0;
   z-index: 0;
   background: url("/images/hero.jpg") center center / cover no-repeat fixed;
-  opacity: .16;
+  opacity: .22;
   pointer-events: none;
 }
 
@@ -477,12 +477,12 @@ html {
 
 /* ===== 正文页背景更淡，保证阅读 ===== */
 body:not(.list)::before {
-  opacity: .10;
+  opacity: .16;
 }
 
 @media (max-width: 900px) {
   body:not(.list)::before {
-    opacity: .14;
+    opacity: .20;
   }
 }
 
@@ -929,4 +929,21 @@ html[data-theme="dark"] {
 
 .header.header-hide {
   transform: translateY(-100%);
+}
+/* ===== 浅色模式背景加强（深色插画在白底上会被冲淡） ===== */
+html[data-theme="light"] body::before {
+  opacity: .30;
+}
+
+html[data-theme="light"] body:not(.list)::before {
+  opacity: .24;
+}
+
+@media (max-width: 900px) {
+  html[data-theme="light"] body::before {
+    opacity: .34;
+  }
+  html[data-theme="light"] body:not(.list)::before {
+    opacity: .26;
+  }
 }
