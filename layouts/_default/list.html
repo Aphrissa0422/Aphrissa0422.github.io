@@ -36,9 +36,6 @@
     <header class="entry-header">
       <h2>{{ .Title }}</h2>
     </header>
-    <div class="entry-content">
-      <p>{{ .Summary | plainify | truncate 150 }}</p>
-    </div>
     <footer class="entry-footer">
       {{- partial "post_meta.html" . -}}
     </footer>
