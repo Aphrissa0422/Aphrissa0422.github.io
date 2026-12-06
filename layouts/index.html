@@ -37,7 +37,8 @@
     overflow:hidden;
     transition:opacity .45s ease, transform .45s ease, background-color .35s ease, color .35s ease;
   }
-  body.leave{opacity:0; transform:scale(1.03);}
+  body.leave .hero{opacity:0; transform:translateY(-8px);}
+  .hero{transition:opacity .25s ease, transform .25s ease;}
 
   /* 背景图：保留原色，用主题色蒙一层压淡 */
   .bg{
@@ -63,6 +64,112 @@
   @media (max-width: 900px){
     .bg{
       background-image:url("{{ "images/hero-small.jpg" | relURL }}");
+    }
+  }
+  /* 主题按钮回到栏内 */
+  .landing-bar #theme-toggle{position:static;margin:0;}
+
+  /* 首页搜索浮层 */
+  .gsearch{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(0,0,0,.55);
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:12vh 16px 16px;
+  }
+  .gsearch[hidden]{display:none;}
+  .gsearch-box{
+    position:relative;
+    width:100%; max-width:560px;
+    background:var(--bg);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+    overflow:hidden;
+    line-height:1.45;
+  }
+  #gsearch-input{
+    width:100%; box-sizing:border-box;
+    padding:16px 46px 16px 18px;
+    font-size:1rem; color:var(--fg);
+    background:transparent; border:0; outline:none;
+  }
+  #gsearch-results{
+    list-style:none; margin:0; padding:0 8px 8px;
+    max-height:55vh; overflow-y:auto;
+  }
+  #gsearch-results li{list-style:none;margin:0;padding:0;}
+  #gsearch-results a{
+    display:block; padding:10px 12px; border-radius:8px;
+    color:var(--fg); text-decoration:none; font-size:.9rem;
+  }
+  #gsearch-results a:hover{background:rgba(255,255,255,.10);}
+  #gsearch-results .gs-empty{
+    padding:10px 12px; color:var(--dim); font-size:.85rem;
+  }
+  .gs-close{
+    position:absolute; top:8px; right:10px;
+    width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+    padding:0; font-size:1.1rem; line-height:1;
+    color:var(--dim); background:transparent; border:0; border-radius:50%; cursor:pointer;
+  }
+  /* 首页顶栏：与站内一致 */
+  .landing-bar{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:6;
+    display:flex;
+    align-items:center;
+    gap:22px;
+    padding:14px 24px;
+    box-sizing:border-box;
+  }
+  .lb-logo{
+    font-size:1.35rem;
+    font-weight:700;
+    color:var(--fg);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .lb-right{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .lb-search{
+    width:150px;
+    height:32px;
+    box-sizing:border-box;
+    padding:0 14px;
+    font-size:.85rem;
+    color:var(--fg);
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;
+    outline:none;
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .lb-search:hover{background:rgba(255,255,255,.16);}
+  .landing-bar .entry-nav{
+    position:static !important;
+    top:auto !important;
+    right:auto !important;
+    left:auto !important;
+    bottom:auto !important;
+    margin-left:10px;
+    max-width:none;
+  }
+  .lb-right + *{margin-left:0;}
+
+  @media (max-width:900px){
+    .landing-bar{padding:12px 14px 12px 64px;gap:12px;}
+    .lb-logo{font-size:1.05rem;}
+    .entry-nav{display:none;}
+    .lb-search{width:36px;height:36px;border-radius:50%;padding:0;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23dddddd' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.6' y2='16.6'/></svg>");
+      background-repeat:no-repeat;background-position:center;
+      color:transparent;
     }
   }
   /* 首页顶部导航 */
@@ -287,13 +394,26 @@
 <body>
   <div class="bg"></div>
 
-  <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
-
+  <header class="landing-bar">
+    <a class="lb-logo" href="{{ "" | relURL }}">Aphrissa's Blog</a>
     <nav class="entry-nav">
-    {{- range site.Menus.main }}
-    <a href="{{ .URL | relURL }}">{{ .Name }}</a>
-    {{- end }}
-  </nav>
+      {{- range site.Menus.main }}
+      <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <div class="lb-right">
+      <button id="lb-search" class="lb-search" type="button">搜索…</button>
+      <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
+    </div>
+  </header>
+
+  <div id="gsearch" class="gsearch" hidden>
+    <div class="gsearch-box" role="dialog" aria-label="站内搜索">
+      <button id="gsearch-close" class="gs-close" aria-label="关闭搜索">×</button>
+      <input id="gsearch-input" type="text" placeholder="搜索文章…" autocomplete="off" spellcheck="false">
+      <ul id="gsearch-results"></ul>
+    </div>
+  </div>
 
   <button id="hero-menu-btn" class="hero-menu-btn" aria-label="打开目录">
     <span></span><span></span><span></span>
@@ -414,14 +534,16 @@
       if (entered) return;
       entered = true;
       document.body.classList.add('leave');
-      setTimeout(function () { location.href = target; }, 380);
+      setTimeout(function () { location.href = target; }, 240);
     }
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') return;
+      var t = e.target;
+      if (t && t.closest && t.closest('input, textarea, #gsearch, .landing-bar')) return;
       enter();
     });
     document.addEventListener('click', function (e) {
-      if (e.target.closest('.entry-nav, #hero-drawer, #hero-mask, #hero-menu-btn, #theme-toggle')) return;
+      if (e.target.closest('.landing-bar, .entry-nav, #hero-drawer, #hero-mask, #hero-menu-btn, #theme-toggle, #gsearch, .lb-search')) return;
       enter();
     });
     document.addEventListener('wheel', function (e) {
@@ -440,5 +562,51 @@
     }, { passive: true });
   })();
 </script>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('lb-search');
+      var overlay = document.getElementById('gsearch');
+      var input = document.getElementById('gsearch-input');
+      var list = document.getElementById('gsearch-results');
+      var closeBtn = document.getElementById('gsearch-close');
+      var data = null, loading = false;
+
+      function open() {
+        overlay.hidden = false;
+        input.focus();
+        if (!data && !loading) {
+          loading = true;
+          fetch('/index.json').then(function (r) { return r.json(); }).then(function (d) {
+            data = d; loading = false; render(input.value);
+          }).catch(function () { loading = false; });
+        }
+      }
+      function close() { overlay.hidden = true; }
+
+      function render(q) {
+        q = (q || '').trim().toLowerCase();
+        if (!data) return;
+        if (!q) { list.innerHTML = '<li class="gs-empty">输入关键词开始搜索</li>'; return; }
+        var hits = data.filter(function (it) {
+          return (it.title || '').toLowerCase().indexOf(q) >= 0 ||
+                 (it.content || '').toLowerCase().indexOf(q) >= 0;
+        }).slice(0, 8);
+        list.innerHTML = hits.length
+          ? hits.map(function (it) { return '<li><a href="' + it.permalink + '">' + it.title + '</a></li>'; }).join('')
+          : '<li class="gs-empty">没有找到相关内容</li>';
+      }
+
+      if (bar) {
+        bar.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      if (input) input.addEventListener('input', function () { render(input.value); });
+      if (overlay) overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay && !overlay.hidden) close();
+      });
+    })();
+  </script>
 </body>
 </html>

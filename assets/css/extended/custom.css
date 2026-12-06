@@ -952,3 +952,16 @@ html[data-theme="light"] body:not(.list)::before {
   display: block;
   margin: 0 auto;
 }
+/* ===== 页面切换：内容淡入（背景不变） ===== */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.main {
+  animation: page-enter .3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main { animation: none; }
+}
