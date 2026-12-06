@@ -1,4 +1,4 @@
-{{- /* 右侧固定侧边栏：个人资料从这里展示，不占主页篇幅 */ -}}
+{{- /* 桌面端右侧个人卡片（宽屏才显示） */ -}}
 <aside id="sidebar" aria-label="About the author">
   <img src="{{ "images/avatar.jpg" | relURL }}" alt="Aphrissa avatar">
   <h3>Aphrissa</h3>
@@ -11,7 +11,92 @@
   </ul>
 </aside>
 
-{{- /* 站点访问统计（不蒜子），显示在页脚上方 */ -}}
+{{- /* 移动端：抽屉式目录 */ -}}
+<button id="drawer-btn" class="drawer-btn" aria-label="打开目录" aria-expanded="false" aria-controls="drawer">
+  <span></span><span></span><span></span>
+</button>
+
+<div id="drawer-mask" class="drawer-mask" hidden></div>
+
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <img src="{{ "images/avatar.jpg" | relURL }}" alt="">
+    <div>
+      <strong>Aphrissa</strong>
+      <span>CTF player · Crypto</span>
+    </div>
+  </div>
+
+  <nav class="drawer-nav">
+    {{- range site.Sections }}
+    <div class="drawer-group">
+      <a class="drawer-parent" href="{{ .RelPermalink }}">
+        {{ .Title }}
+        <em>{{ len .RegularPagesRecursive }}</em>
+      </a>
+      {{- with .Sections }}
+      <ul class="drawer-children">
+        {{- range . }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            {{ .Title }}
+            <em>{{ len .RegularPages }}</em>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    <div class="drawer-group drawer-simple">
+      <a href="{{ "tags/" | relURL }}">标签</a>
+      <a href="{{ "archives/" | relURL }}">归档</a>
+      <a href="{{ "search/" | relURL }}">搜索</a>
+      <a href="{{ "about/" | relURL }}">关于</a>
+    </div>
+  </nav>
+</aside>
+
+<script>
+  (function () {
+    var btn = document.getElementById('drawer-btn');
+    var drawer = document.getElementById('drawer');
+    var mask = document.getElementById('drawer-mask');
+    if (!btn || !drawer) return;
+
+    function open() {
+      drawer.classList.add('open');
+      mask.hidden = false;
+      requestAnimationFrame(function () { mask.classList.add('open'); });
+      document.body.classList.add('drawer-open');
+      btn.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+    function close() {
+      drawer.classList.remove('open');
+      mask.classList.remove('open');
+      document.body.classList.remove('drawer-open');
+      btn.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      setTimeout(function () { mask.hidden = true; }, 280);
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      drawer.classList.contains('open') ? close() : open();
+    });
+    mask.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+    if (location.hash === '#drawer') open();
+    drawer.addEventListener('click', function (e) {
+      if (e.target.closest('a')) close();
+    });
+  })();
+</script>
+
+{{- /* 站点访问统计（不蒜子） */ -}}
 {{- if and site.Params.busuanzi site.Params.busuanzi.enable }}
 <div class="site-stats">
   <span id="busuanzi_container_site_pv" style="display:none">访问 <span id="busuanzi_value_site_pv">…</span> 次</span>
