@@ -10,8 +10,6 @@ summary: "flag 被拆成两半：一半小指数直接开方，一半用 dp 泄�
 ---
 ## 题目
 
-题目
-
 ```python
 from Crypto.Util.number import *
 from flag import flag
