@@ -6,7 +6,7 @@ tags: ["ISCC", "RSA", "PKCS1v1.5", "伪造签名", "Writeup"]
 categories: ["ISCC公开赛"]
 math: true
 ShowToc: false
-summary: "RSA e=3 的 PKCS#1 v1.5 验签，没校验填充串是不是全 0xFF——那就有就行。手工拼一个合法编码，开三次方，向上取整当签名。"
+summary: "RSA e=3 的 PKCS#1 v1.5 验签，没校验填充串是不是全 0xFF——那就有就行。"
 ---
 
 ## 题目
@@ -56,7 +56,7 @@ asn1 = bytes.fromhex(
 <details class="solution">
 <summary>💡 思路与解答（点击展开）</summary>
 
-## 一、思路
+## 思路
 
 其实一开始是没有看懂的。
 
@@ -80,21 +80,7 @@ asn1 = bytes.fromhex(
 
 至于为什么是向上取整——因为向上取整才能保证前缀（AI 音）。算了，这个肯定和计算机知识有关系。
 
-## 二、构造
-
-目标编码就是三段拼起来：
-
-```
-00 || 01 || 00 || DigestInfo
-```
-
-- `00 01` 是验签代码检查的块类型；
-- 第二个 `00` 是分隔符（原文的 PS 填充串被整个省掉了，反正它不查）；
-- 后面接 target 的 `DigestInfo`。
-
-拼完只有 54 字节，而模长是 256 字节，所以要在**末尾补 0** 到 256 字节。补完开三次方，向上取整就是签名。
-
-## 三、exp
+## exp
 
 ```python
 import gmpy2
@@ -120,7 +106,7 @@ print(signature)
 print(hex(signature))
 ```
 
-## 四、得到的结果
+## 得到的结果
 
 ```text
 b'\x00\x01\x00010\r\x06\t`\x86H\x01e\x03\x04\x02\x01\x05\x00\x04 \x04\xad\xacy\t\x1cPs\x0e\xaf\xe9s \x8e\xe2g\x08{0\xab\xac\xbd\\X\xab\xddw\xf1\xf8\x08\x99\r'

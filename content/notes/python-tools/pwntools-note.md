@@ -5,93 +5,37 @@ draft: false
 tags: ["pwntools", "Python", "工具"]
 categories: ["Python工具"]
 math: false
-summary: "打交互题绕不开 pwntools：连上服务、等提示、发数据、收结果。记几条最常用的，再写个封装函数就够用了。"
+ShowToc: false
+summary: "打交互题绕不开 pwntools：连上服务、等提示、发数据、收结果。"
 ---
 
-## 一、为什么要用 pwntools
+## 为什么要写脚本
 
-Crypto 里有一类题不是"给一堆数字让你算"，而是**跑起来一个服务**，让你跟它交互：
+既然我们知道了怎么解题，那么就可以编写程序。
 
-- 输入 1 → 它返回一段密文；
-- 输入 2 → 它输出解密结果；
-- 参数每次连接都随机，**必须在同一条连接里完成所有操作**。
+我一开始的思路是这样的：只要运用乘法同态的方法拆出两个数，把那两个数给输入进去分别加密，然后把得出来的数放进去相乘就可以得出解。
 
-手动 `nc` 很容易断线，脚本才是正解。
+但是事实证明我错了。
 
-## 二、装好之后第一步
+我的 nc 不知道为什么一直抽风，加密完一个数字以后就直接退了。
 
-```python
-from pwn import *
+于是 RSA 的参数一直全部随机生成。
 
-context.log_level = "info"    # 打印收发的数据
-```
+算了，找 deepseek 学习新工具 pwntool 去了。
 
-- `info`：能看到发了什么、收到什么，够用；
-- 出问题时换成 `debug`，会打出更细的字节流。
+## 常用函数
 
-> 注意：pwntools 发送的必须是 **bytes**，不是 str。写 `sendline("1")` 会报错，要写 `sendline(b"1")`。
+请注意：pwntool 工具中需要输入 **bytes** 形式的文本。
 
-## 三、最常用的六个函数
+前面需要导入一个 `context.log_level = "info"` 来打印收发数据，如果坏了把 `info` 换 `debug` 看 bug 在哪。
 
 ```python
-io = remote(HOST, PORT)     # 连接
-io.recvuntil(b"3. quit.")   # 一直读到出现这个字符串
-io.sendline(b"1")           # 发送一行（自动补 \n）
-io.recvline()               # 读一行
-io.recvall(timeout=5)       # 读到连接结束，最多等 5 秒
-io.close()                  # 关闭
+io = remote(HOST, PORT)   # 抓域名
 ```
 
-几个细节：
-
-| 函数 | 说明 |
+| 函数 | 作用 |
 |---|---|
-| `recvuntil(x)` | 读到 `x` 出现为止，`x` 不会返回 |
-| `recvline()` | 读一行，**保留结尾的 `\n`**，记得 `.strip()` |
-| `recvall(timeout=k)` | 读到 EOF，或等满 `k` 秒；适合最后收 flag |
-| `sendline(x)` | 发送并换行；`send(x)` 不换行 |
-
-## 四、常见坑
-
-**① 菜单没读完就发数据**
-
-服务端是"打印菜单 → 等你输入"，所以必须先 `recvuntil(b"3. quit.")` 把菜单吃掉，再 `sendline`。
-
-**② 一行里混着提示和数字**
-
-比如 `what message(hex form) do u want to encrtpt?` 之后才是纯数字。用 `recvuntil(b"?")` 定位，然后循环 `recvline()` 直到拿到纯数字行：
-
-```python
-while True:
-    line = io.recvline().strip()
-    if line.isdigit():
-        return int(line)
-```
-
-**③ 每次连接参数都变**
-
-RSA 的 `n, e`, `d` 每次启动都重新生成，所以**不能断开重连**，所有步骤必须在同一个 `io` 里做完。
-
-**④ 提示文字有拼写错误**
-
-题目里写的是 `encrtpt?`（少个 y），照着代码抄的提示去 `recvuntil` 才不会卡住。
-
-## 五、封装函数是真的好用
-
-把"发一条消息、拿回密文"包成一个函数，主流程就只剩三行：
-
-```python
-def get_cipher(m_bytes: bytes) -> int:
-    io.recvuntil(b"3. quit.")
-    io.sendline(b"1")
-    io.recvuntil(b"?")
-    io.sendline(m_bytes.hex().encode())
-    while True:
-        line = io.recvline().strip()
-        if line.isdigit():
-            return int(line)
-```
-
-之后的逻辑就是 `c1 = get_cipher(...)`、`c2 = get_cipher(...)`、`c3 = c1 * c2`——读起来跟写数学一样。
-
-实战例子见 [moeSign1n](/practice/moectf/moesign1n/)。
+| `io.recvuntil()` | 等待菜单响应 |
+| `io.sendline()` | 发送一个信息给网站 |
+| `io.recvline()` | 读取那一行的文本 |
+| `io.recvall(timeout=k)` | 读取网站后 k 秒内的信息 |
