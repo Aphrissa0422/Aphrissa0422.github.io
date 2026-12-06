@@ -38,7 +38,6 @@ enableGitInfo = false
   ShowFullTextinRSS = true
   DateFormat = "2006-01-02"
   disableSpecial1stPost = true
-  disableScrollToTop = true
 
   # 首页不放个人名片（个人资料在右侧边栏）
   [params.profileMode]
