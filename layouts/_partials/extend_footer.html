@@ -72,7 +72,7 @@
       <a href="{{ "" | relURL }}">首页</a>
       <a href="{{ "tags/" | relURL }}">标签</a>
       <a href="{{ "archives/" | relURL }}">归档</a>
-      <a href="#" id="gsearch-open">搜索</a>
+      <a href="#" data-gsearch-open>搜索</a>
       <a href="{{ "about/" | relURL }}">关于</a>
     </div>
   </nav>
@@ -140,7 +140,8 @@
 {{- /* 全站搜索浮层：按 / 或 Ctrl+K 随时打开 */ -}}
 <div id="gsearch" class="gsearch" hidden>
   <div class="gsearch-box" role="dialog" aria-label="站内搜索">
-    <input id="gsearch-input" type="text" placeholder="输入关键词搜索…（Esc 关闭）" autocomplete="off" spellcheck="false">
+    <button id="gsearch-close" class="gs-close" aria-label="关闭搜索">×</button>
+    <input id="gsearch-input" type="text" placeholder="搜索文章…" autocomplete="off" spellcheck="false">
     <ul id="gsearch-results"></ul>
   </div>
 </div>
@@ -185,6 +186,9 @@
     input.addEventListener('input', function () { render(input.value); });
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
 
+    var closeBtn = document.getElementById('gsearch-close');
+    if (closeBtn) closeBtn.addEventListener('click', close);
+
     document.addEventListener('keydown', function (e) {
       var tag = (document.activeElement || {}).tagName || '';
       if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); open(); }
@@ -192,8 +196,9 @@
       else if (e.key === 'Escape' && !overlay.hidden) { close(); }
     });
 
-    var trigger = document.getElementById('gsearch-open');
-    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    document.querySelectorAll('[data-gsearch-open]').forEach(function (t) {
+      t.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    });
 
     if (location.hash === '#search') open();
   })();

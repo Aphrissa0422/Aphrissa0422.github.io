@@ -563,3 +563,62 @@ body:not(.list)::before {
     display: none;
   }
 }
+
+/* ===== 手机端顶栏搜索按钮 ===== */
+.mobile-search-btn {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .mobile-search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 0;
+    color: var(--primary);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .mobile-search-btn:active {
+    background: var(--entry);
+  }
+}
+
+/* 搜索浮层关闭按钮（手机上必备） */
+.gsearch-box {
+  position: relative;
+}
+
+.gs-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--secondary);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.gs-close:active {
+  background: var(--entry);
+}
+
+#gsearch-input {
+  padding-right: 46px !important;
+}
