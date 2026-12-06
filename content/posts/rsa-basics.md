@@ -204,11 +204,11 @@ $$
 
 以下是我找AI生成的入门*其实超简单*的RSA题目，我给的解题代码也一起给出来
 
-<img width="319" height="349" alt="image" src="https://github.com/user-attachments/assets/539e9376-b93e-4340-acc7-e71eadfd2fde" />
+<img width="319" height="349" alt="image" src="/images/posts/rsa-basics-1.png" />
 
 结果长这样
 
-<img width="197" height="167" alt="image" src="https://github.com/user-attachments/assets/ac29d8c8-3bb1-4a63-b365-3f48ed364ca0" />
+<img width="197" height="167" alt="image" src="/images/posts/rsa-basics-2.png" />
 
 *转换的话应该有更方便的办法*
 

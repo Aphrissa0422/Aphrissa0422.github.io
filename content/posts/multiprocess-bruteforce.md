@@ -24,7 +24,7 @@ summary: "这个其实算我在小明文爆破中发现的支线"
 
 打开txt.看看题目
 
-<img width="939" height="333" alt="image" src="https://github.com/user-attachments/assets/34d89196-ede2-4453-ba05-bb556e861652" />
+<img width="939" height="333" alt="image" src="/images/posts/multiprocess-bruteforce-1.png" />
 
 最想用yahu直接爆破的一集
 
@@ -122,7 +122,7 @@ if __name__ == '__main__':
 
 也是非常快就运行出来了
 
-<img width="246" height="74" alt="image" src="https://github.com/user-attachments/assets/73955d4c-6097-4943-9657-b413ad7171d8" />
+<img width="246" height="74" alt="image" src="/images/posts/multiprocess-bruteforce-2.png" />
 
 第一个就是定义函数，准备爆破
 

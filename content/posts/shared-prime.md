@@ -29,7 +29,7 @@ print("c1=", c1)
 print("c2=", c2)
 ```
 
-<img width="663" height="392" alt="image" src="https://github.com/user-attachments/assets/73d51172-fb88-407e-9e25-0abd8d231dc8" />
+<img width="663" height="392" alt="image" src="/images/posts/shared-prime-1.png" />
 
 题目长这样
 
@@ -75,12 +75,12 @@ else:
     print(key1, key2)
 ```
 
-<img width="366" height="581" alt="image" src="https://github.com/user-attachments/assets/2555f78c-2113-4f50-a55d-8d31a1b37f3f" />
+<img width="366" height="581" alt="image" src="/images/posts/shared-prime-2.png" />
 
 结果长这样
 
 
-<img width="556" height="37" alt="image" src="https://github.com/user-attachments/assets/3bf5db4d-1005-4ed7-8d19-fdcdadaf75e2" />
+<img width="556" height="37" alt="image" src="/images/posts/shared-prime-3.png" />
 
 *因为你在实战中是看不到题目代码的，所以要进行判定，这也是我第一版犯的错*
 
@@ -104,7 +104,7 @@ if t != 1:
     print(long_to_bytes(pow(c1,d,n1)))
 ```
 
-<img width="309" height="257" alt="image" src="https://github.com/user-attachments/assets/3e195777-4450-4c3c-8651-28493efe7840" />
+<img width="309" height="257" alt="image" src="/images/posts/shared-prime-4.png" />
 
 答案调用了Crypto中的库long to bytes
 

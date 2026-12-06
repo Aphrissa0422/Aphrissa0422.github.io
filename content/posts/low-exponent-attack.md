@@ -117,7 +117,7 @@ else:
 
 结果长这样
 
-<img width="784" height="52" alt="image" src="https://github.com/user-attachments/assets/5731d71e-b89a-4b05-b3f0-6d446543e9c3" />
+<img width="784" height="52" alt="image" src="/images/posts/low-exponent-attack-1.png" />
 
 符合格式
 

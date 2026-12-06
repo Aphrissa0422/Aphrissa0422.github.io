@@ -94,7 +94,7 @@ $$
 
 我们肯定会想到标准解法
 
-<img width="779" height="344" alt="image" src="https://github.com/user-attachments/assets/a0174bda-7448-429d-b972-d05d2d43da16" />
+<img width="779" height="344" alt="image" src="/images/posts/dp-leak-attack-1.png" />
 
 这个解法肯定可行，但是计算量偏大，要存储的量偏多
 
@@ -238,7 +238,7 @@ else:
 
 运行结果符合格式
 
-<img width="328" height="32" alt="image" src="https://github.com/user-attachments/assets/eb288505-b00a-4b55-ae47-2a81f29d3705" />
+<img width="328" height="32" alt="image" src="/images/posts/dp-leak-attack-2.png" />
 
 代码和答案差不多
 
@@ -328,7 +328,7 @@ print(long_to_bytes(int(m)))
 
 结果也是成功运行
 
-<img width="286" height="34" alt="image" src="https://github.com/user-attachments/assets/5f088d76-bf9d-4940-861d-31aff2f6e84d" />
+<img width="286" height="34" alt="image" src="/images/posts/dp-leak-attack-3.png" />
 
 就是按照上述思路来的代码
 
@@ -536,7 +536,7 @@ for root in res:
 
 在Sagemath（Jupyter）里面运行结果如下
 
-<img width="926" height="604" alt="image" src="https://github.com/user-attachments/assets/597ca5a9-1e57-4446-8865-bcaa2ff0749b" />
+<img width="926" height="604" alt="image" src="/images/posts/dp-leak-attack-4.png" />
 
 无语了，不知道怎么解决
 
@@ -546,7 +546,7 @@ for root in res:
 
 然后要在linux运行就要转换成纯sage
 
-<img width="844" height="409" alt="image" src="https://github.com/user-attachments/assets/2d809405-3f1d-41d4-8bfa-f2afa86c04bb" />
+<img width="844" height="409" alt="image" src="/images/posts/dp-leak-attack-5.png" />
 
 看来好像就是他代码的问题
 

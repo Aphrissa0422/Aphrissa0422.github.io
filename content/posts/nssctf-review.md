@@ -105,7 +105,7 @@ else:
 
 运行得到解
 
-<img width="778" height="37" alt="image" src="https://github.com/user-attachments/assets/e144bddc-f540-495f-8051-dc009e7db59a" />
+<img width="778" height="37" alt="image" src="/images/posts/nssctf-review-1.png" />
 
 
 ## 2.[MoeCTF 2022]0rsa0
@@ -214,7 +214,7 @@ for k in range(2,e2):
 
 这里解出来是两个字符串
 
-<img width="802" height="58" alt="image" src="https://github.com/user-attachments/assets/e34ee258-bb1e-46bc-916f-5aabe8e438fd" />
+<img width="802" height="58" alt="image" src="/images/posts/nssctf-review-2.png" />
 
 但是我分开用NSSCTF提交以后发现不对
 
@@ -230,7 +230,7 @@ for k in range(2,e2):
 
 ## ISCC密码安全赛 区域赛 下午T1
 
-<img width="529" height="353" alt="image" src="https://github.com/user-attachments/assets/bb0312c1-629b-42b6-bebb-153db7ceb660" />
+<img width="529" height="353" alt="image" src="/images/posts/nssctf-review-3.png" />
 
 ### 思路
 
@@ -240,7 +240,7 @@ yafu还没配置，就直接随便找了一个网站试试看
 
 结果一看，完蛋
 
-<img width="742" height="54" alt="image" src="https://github.com/user-attachments/assets/2d544807-6d2f-4de3-8fae-7fc34c0f7c4d" />
+<img width="742" height="54" alt="image" src="/images/posts/nssctf-review-4.png" />
 
 两个素数离这么近
 
