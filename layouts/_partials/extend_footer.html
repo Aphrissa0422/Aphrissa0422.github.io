@@ -244,3 +244,31 @@
     });
   })();
 </script>
+
+<script>
+  (function () {
+    var header = document.querySelector('.header');
+    if (!header) return;
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+
+    function update() {
+      var y = window.scrollY || 0;
+      var diff = y - lastY;
+      if (diff > 6 && y > 120) {
+        header.classList.add('header-hide');
+      } else if (diff < -6 || y <= 120) {
+        header.classList.remove('header-hide');
+      }
+      lastY = y;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+  })();
+</script>

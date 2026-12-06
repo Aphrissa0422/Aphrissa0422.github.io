@@ -907,3 +907,25 @@ html[data-theme="dark"] {
 #sidebar .nav-plain {
   justify-content: center;
 }
+
+/* ===== 顶栏随滚动隐藏/回弹 ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--theme);
+  transition: transform .3s ease, background-color .35s ease;
+  will-change: transform;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .header {
+    background: color-mix(in srgb, var(--theme) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+.header.header-hide {
+  transform: translateY(-100%);
+}
