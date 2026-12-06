@@ -326,3 +326,151 @@ html.theme-fading body {
   transition: opacity .35s ease, background-color .35s ease, color .35s ease;
   opacity: .55;
 }
+
+/* ===== 可收起的目录树（桌面侧边栏 + 手机抽屉） ===== */
+.nav-tree,
+.drawer-nav {
+  font-size: .88rem;
+}
+
+.nav-group {
+  margin: 0 0 6px;
+}
+
+.nav-group > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px;
+  border-radius: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  user-select: none;
+}
+
+.nav-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 14px;
+  margin-right: 4px;
+  font-size: .75rem;
+  opacity: .7;
+  transition: transform .2s ease;
+}
+
+.nav-group[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.nav-group > summary:hover {
+  background: var(--entry);
+}
+
+.ng-title {
+  flex: 1;
+}
+
+.nav-group summary em,
+.ng-children em {
+  font-style: normal;
+  font-size: .72rem;
+  opacity: .55;
+  margin-left: 6px;
+}
+
+.ng-children {
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0 0 0 18px;
+  border-left: 1px solid var(--border);
+}
+
+.ng-children a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: .85rem;
+}
+
+.ng-children a:hover {
+  background: var(--entry);
+  color: var(--primary);
+}
+
+.nav-plain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-plain a {
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .76rem;
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+.nav-plain a:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+#sidebar .sidebar-head {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+/* ===== 手机端排版收紧 ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 768px) {
+  /* 标题不要过大 */
+  .page-header h1 {
+    font-size: 1.7rem;
+    line-height: 1.25;
+  }
+  h1.post-title {
+    font-size: 1.55rem;
+  }
+  .header .logo a {
+    font-size: 1.15rem;
+  }
+  /* 头部与正文间距收紧 */
+  .header {
+    padding-top: 10px;
+    padding-bottom: 4px;
+  }
+  .page-header {
+    margin-top: 8px;
+  }
+  /* 汉堡按钮稍小一点，和 logo 对齐 */
+  .drawer-btn {
+    width: 36px;
+    height: 36px;
+    top: 16px;
+    left: 14px;
+  }
+  .header {
+    padding-left: 60px;
+  }
+}

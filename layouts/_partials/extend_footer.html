@@ -1,18 +1,40 @@
-{{- /* 桌面端右侧个人卡片（宽屏才显示） */ -}}
-<aside id="sidebar" aria-label="About the author">
-  <img src="{{ "images/avatar.jpg" | relURL }}" alt="Aphrissa avatar">
-  <h3>Aphrissa</h3>
-  <p>CTF player · Crypto</p>
-  <ul class="sidebar-links">
-    <li><a href="{{ "" | relURL }}">首页</a></li>
-    <li><a href="{{ "notes/" | relURL }}">知识分享</a></li>
-    <li><a href="{{ "about/" | relURL }}">关于</a></li>
-    <li><a href="{{ "search/" | relURL }}">搜索</a></li>
-    <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
-  </ul>
+{{- /* 桌面端右侧目录（宽屏显示，可收起） */ -}}
+<aside id="sidebar" aria-label="站内目录">
+  <a class="sidebar-head" href="{{ "" | relURL }}">
+    <img src="{{ "images/avatar.jpg" | relURL }}" alt="Aphrissa avatar">
+    <h3>Aphrissa</h3>
+    <p>CTF player · Crypto</p>
+  </a>
+
+  <nav class="nav-tree">
+    {{- range $i, $s := site.Sections }}
+    <details class="nav-group" data-key="sb-{{ $i }}" open>
+      <summary>
+        <span class="ng-title">{{ $s.Title }}</span>
+        <em>{{ len $s.RegularPagesRecursive }}</em>
+      </summary>
+      <ul class="ng-children">
+        <li><a href="{{ $s.RelPermalink }}">全部</a></li>
+        {{- range $s.Sections }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a>
+        </li>
+        {{- end }}
+      </ul>
+    </details>
+    {{- end }}
+
+    <div class="nav-plain">
+      <a href="{{ "" | relURL }}">首页</a>
+      <a href="{{ "tags/" | relURL }}">标签</a>
+      <a href="{{ "archives/" | relURL }}">归档</a>
+      <a href="{{ "search/" | relURL }}">搜索</a>
+      <a href="{{ "about/" | relURL }}">关于</a>
+    </div>
+  </nav>
 </aside>
 
-{{- /* 移动端：抽屉式目录 */ -}}
+{{- /* 移动端：抽屉式目录（可收起） */ -}}
 <button id="drawer-btn" class="drawer-btn" aria-label="打开目录" aria-expanded="false" aria-controls="drawer">
   <span></span><span></span><span></span>
 </button>
@@ -29,25 +51,21 @@
   </div>
 
   <nav class="drawer-nav">
-    {{- range site.Sections }}
-    <div class="drawer-group">
-      <a class="drawer-parent" href="{{ .RelPermalink }}">
-        {{ .Title }}
-        <em>{{ len .RegularPagesRecursive }}</em>
-      </a>
-      {{- with .Sections }}
-      <ul class="drawer-children">
-        {{- range . }}
+    {{- range $i, $s := site.Sections }}
+    <details class="nav-group" data-key="dr-{{ $i }}" open>
+      <summary>
+        <span class="ng-title">{{ $s.Title }}</span>
+        <em>{{ len $s.RegularPagesRecursive }}</em>
+      </summary>
+      <ul class="ng-children">
+        <li><a href="{{ $s.RelPermalink }}">全部</a></li>
+        {{- range $s.Sections }}
         <li>
-          <a href="{{ .RelPermalink }}">
-            {{ .Title }}
-            <em>{{ len .RegularPages }}</em>
-          </a>
+          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a>
         </li>
         {{- end }}
       </ul>
-      {{- end }}
-    </div>
+    </details>
     {{- end }}
 
     <div class="drawer-group drawer-simple">
@@ -65,35 +83,47 @@
     var btn = document.getElementById('drawer-btn');
     var drawer = document.getElementById('drawer');
     var mask = document.getElementById('drawer-mask');
-    if (!btn || !drawer) return;
+    if (btn && drawer && mask) {
+      function open() {
+        drawer.classList.add('open');
+        mask.hidden = false;
+        requestAnimationFrame(function () { mask.classList.add('open'); });
+        document.body.classList.add('drawer-open');
+        btn.setAttribute('aria-expanded', 'true');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+      function close() {
+        drawer.classList.remove('open');
+        mask.classList.remove('open');
+        document.body.classList.remove('drawer-open');
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+        setTimeout(function () { mask.hidden = true; }, 280);
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        drawer.classList.contains('open') ? close() : open();
+      });
+      mask.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') close();
+      });
+      if (location.hash === '#drawer') open();
+      drawer.addEventListener('click', function (e) {
+        if (e.target.closest('a')) close();
+      });
+    }
 
-    function open() {
-      drawer.classList.add('open');
-      mask.hidden = false;
-      requestAnimationFrame(function () { mask.classList.add('open'); });
-      document.body.classList.add('drawer-open');
-      btn.setAttribute('aria-expanded', 'true');
-      drawer.setAttribute('aria-hidden', 'false');
-    }
-    function close() {
-      drawer.classList.remove('open');
-      mask.classList.remove('open');
-      document.body.classList.remove('drawer-open');
-      btn.setAttribute('aria-expanded', 'false');
-      drawer.setAttribute('aria-hidden', 'true');
-      setTimeout(function () { mask.hidden = true; }, 280);
-    }
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      drawer.classList.contains('open') ? close() : open();
-    });
-    mask.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
-    });
-    if (location.hash === '#drawer') open();
-    drawer.addEventListener('click', function (e) {
-      if (e.target.closest('a')) close();
+    /* 目录分组：记住展开/收起状态 */
+    document.querySelectorAll('details.nav-group').forEach(function (d) {
+      var key = 'navopen-' + d.dataset.key;
+      try {
+        var v = localStorage.getItem(key);
+        if (v === '0') d.open = false;
+        d.addEventListener('toggle', function () {
+          try { localStorage.setItem(key, d.open ? '1' : '0'); } catch (e) {}
+        });
+      } catch (e) {}
     });
   })();
 </script>

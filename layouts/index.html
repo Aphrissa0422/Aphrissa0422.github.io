@@ -160,6 +160,36 @@
       font-size:.85rem;
       color:var(--dim);
     }
+    /* 抽屉里的可收起分组 */
+    .hero-drawer .nav-group{margin:0 0 6px;}
+    .hero-drawer .nav-group > summary{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 8px; border-radius:0;
+      color:var(--fg); font-weight:600; cursor:pointer;
+      list-style:none; user-select:none;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .hero-drawer .nav-group > summary::-webkit-details-marker{display:none;}
+    .hero-drawer .nav-group > summary::before{
+      content:"▸"; display:inline-block; width:14px; margin-right:4px;
+      font-size:.75rem; opacity:.7; transition:transform .2s ease;
+    }
+    .hero-drawer .nav-group[open] > summary::before{transform:rotate(90deg);}
+    .hero-drawer .ng-title{flex:1;}
+    .hero-drawer .nav-group summary em,
+    .hero-drawer .ng-children em{
+      font-style:normal; font-size:.72rem; opacity:.55; margin-left:6px;
+    }
+    .hero-drawer .ng-children{
+      list-style:none; margin:2px 0 6px; padding:0 0 0 18px;
+      border-left:1px solid rgba(255,255,255,.12);
+    }
+    .hero-drawer .ng-children a{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:8px 8px; border-radius:6px;
+      color:var(--dim); text-decoration:none; font-size:.85rem;
+      border-bottom:0;
+    }
     .hero-drawer .hd-label{
       padding:8px 8px 4px;
       font-size:.75rem;
@@ -271,18 +301,22 @@
 
   <aside id="hero-drawer" class="hero-drawer">
     <a href="{{ "" | relURL }}">首页</a>
-    {{- range site.Sections }}
-    <div class="hd-group">
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{- with .Sections }}
-      <div class="hd-children">
-        {{- range . }}
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+
+    {{- range $i, $s := site.Sections }}
+    <details class="nav-group" data-key="hm-{{ $i }}" open>
+      <summary>
+        <span class="ng-title">{{ $s.Title }}</span>
+        <em>{{ len $s.RegularPagesRecursive }}</em>
+      </summary>
+      <ul class="ng-children">
+        <li><a href="{{ $s.RelPermalink }}">全部</a></li>
+        {{- range $s.Sections }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
         {{- end }}
-      </div>
-      {{- end }}
-    </div>
+      </ul>
+    </details>
     {{- end }}
+
     <div class="hd-label">更多</div>
     <a href="{{ "tags/" | relURL }}">标签</a>
     <a href="{{ "archives/" | relURL }}">归档</a>
