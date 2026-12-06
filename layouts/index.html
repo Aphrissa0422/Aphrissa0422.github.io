@@ -65,6 +65,28 @@
       background-image:url("{{ "images/hero-small.jpg" | relURL }}");
     }
   }
+  /* 首页顶部导航 */
+  .entry-nav{
+    position:fixed;
+    top:26px; right:76px;
+    z-index:3;
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    justify-content:flex-end;
+    max-width:70vw;
+    font-size:.85rem;
+  }
+  .entry-nav a{
+    color:var(--dim);
+    text-decoration:none;
+    transition:color .2s ease;
+    white-space:nowrap;
+  }
+  .entry-nav a:hover{color:var(--fg);}
+  @media (max-width:640px){
+    .entry-nav{top:auto; bottom:16vh; left:0; right:0; justify-content:center; gap:14px; max-width:none;}
+  }
   .hero{
     position:relative;
     z-index:1;
@@ -155,6 +177,12 @@
 
   <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
 
+    <nav class="entry-nav">
+    {{- range site.Menus.main }}
+    <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+    {{- end }}
+  </nav>
+
   <main class="hero">
     <h1 class="title">Aphrissa’s blog</h1>
     <p class="typed"><span id="typed"></span><span class="caret"></span></p>
@@ -224,7 +252,10 @@
       if (e.key === 'Escape') return;
       enter();
     });
-    document.addEventListener('click', enter);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.entry-nav')) return;
+      enter();
+    });
     document.addEventListener('wheel', function (e) {
       if (e.deltaY > 10) enter();
     }, { passive: true });
