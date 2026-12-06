@@ -155,9 +155,9 @@
     function tick() {
       i += dir;
       el.textContent = text.slice(0, i);
-      if (i >= text.length) { dir = -1; return setTimeout(tick, 1500); }
-      if (i <= 0) { dir = 1; return setTimeout(tick, 600); }
-      setTimeout(tick, dir > 0 ? 110 : 55);
+      if (i >= text.length) { dir = -1; return setTimeout(tick, 2200); }
+      if (i <= 0) { dir = 1; return setTimeout(tick, 900); }
+      setTimeout(tick, dir > 0 ? 190 : 90);
     }
     setTimeout(tick, 600);
   })();
