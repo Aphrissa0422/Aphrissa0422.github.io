@@ -129,6 +129,8 @@
     top:0; left:0; right:0;
     z-index:6;
   }
+  .landing-bar{padding-right:var(--sbw,0px);box-sizing:border-box;}
+  .hero{padding-right:var(--sbw,0px);box-sizing:border-box;}
   .lb-inner{
     display:flex;
     align-items:center;
@@ -147,7 +149,7 @@
     white-space:nowrap;
   }
   .lb-right{
-    margin-left:auto;
+    margin-left:0;
     display:flex;
     align-items:center;
     gap:10px;
@@ -174,6 +176,8 @@
     left:auto !important;
     bottom:auto !important;
     margin-left:auto;
+    margin-right:51px;
+    gap:24px;
     max-width:none;
   }
   .lb-right + *{margin-left:0;}
@@ -626,5 +630,14 @@
       });
     })();
   </script>
-</body>
+  <script>
+    (function () {
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;top:-9999px;left:-9999px;width:100px;height:100px;overflow:scroll;';
+      document.body.appendChild(probe);
+      var sbw = probe.offsetWidth - probe.clientWidth;
+      probe.remove();
+      document.documentElement.style.setProperty('--sbw', (sbw || 0) + 'px');
+    })();
+  </script></body>
 </html>
