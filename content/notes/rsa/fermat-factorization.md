@@ -64,3 +64,8 @@ def fermat_factorization(n):
 
         a += 1
 ```
+
+## 相关题目
+
+- [ISCC 密码安全赛 区域赛 下午 T1](/practice/iscc/iscc/)
+- [HnuCTF · RSA](/practice/hnuctf/rsa/)

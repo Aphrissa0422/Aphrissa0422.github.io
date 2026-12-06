@@ -601,3 +601,7 @@ Coppersmith和格基规约的内容相当硬核
 本来今天还想按照学长说的跑一跑多进程hash的
 
 等后面有时间再说吧
+
+## 相关题目
+
+- [[MoeCTF 2022] 0rsa0](/practice/moectf/moectf-2022/)

@@ -175,3 +175,8 @@ else:
 还有前面提到的多进程，这个我还没看懂
 
 或许等这周的任务结束会去进行这方面的小学习
+
+## 相关题目
+
+- [[MoeCTF 2022] 0rsa0](/practice/moectf/moectf-2022/)
+- [[NSSRound#19 Basic] bestkasscn的超级简单密码](/practice/nssctf/nssround-19/)

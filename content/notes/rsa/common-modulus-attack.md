@@ -70,3 +70,7 @@ def common_modulus_attack(n, e1, c1, e2, c2):
 
 # print(common_modulus_attack(n, e1, c1, e2, c2))
 ```
+
+## 相关题目
+
+- [HnuCTF · RSA](/practice/hnuctf/rsa/)
