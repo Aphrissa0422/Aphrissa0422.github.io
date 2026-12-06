@@ -272,3 +272,19 @@
     }, { passive: true });
   })();
 </script>
+
+<script>
+  (function () {
+    var header = document.querySelector('.header');
+    if (!header) return;
+    var ticking = false;
+    function update() {
+      header.classList.toggle('header-scrolled', (window.scrollY || 0) > 8);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>
