@@ -3,7 +3,7 @@ title: "RSA基础"
 date: 2026-10-24
 draft: false
 tags: ["RSA", "数论", "学习笔记"]
-categories: ["学习笔记"]
+categories: ["RSA"]
 math: true
 summary: "以下内容为本人个人在学习时的感悟"
 ---

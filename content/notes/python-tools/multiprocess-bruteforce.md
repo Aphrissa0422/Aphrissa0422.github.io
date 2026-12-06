@@ -3,7 +3,7 @@ title: "多进程爆破"
 date: 2026-11-02
 draft: false
 tags: ["Python", "爆破", "工具"]
-categories: ["笔记"]
+categories: ["Python工具"]
 math: true
 summary: "这个其实算我在小明文爆破中发现的支线"
 ---

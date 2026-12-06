@@ -1,0 +1,55 @@
+{{- define "main" }}
+
+{{- if not .IsHome }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . }}</div>
+  {{- end }}
+</header>
+{{- end }}
+
+{{- with .Content }}
+<div class="post-content md-content">
+  {{ . }}
+</div>
+{{- end }}
+
+{{- if .Sections }}
+<div class="subsection-grid">
+  {{- range .Sections }}
+  <a class="subsection-card" href="{{ .RelPermalink }}">
+    <h2>{{ .Title }}</h2>
+    <p>{{ .Description | default "这个分类还在整理中，先把位置占上。" }}</p>
+    <span class="count">{{ len .RegularPages }} 篇</span>
+  </a>
+  {{- end }}
+</div>
+{{- end }}
+
+{{- $pages := .RegularPages }}
+{{- if $pages }}
+<div class="post-list">
+  {{- range $pages }}
+  <article class="post-entry">
+    <header class="entry-header">
+      <h2>{{ .Title }}</h2>
+    </header>
+    <div class="entry-content">
+      <p>{{ .Summary | plainify | truncate 150 }}</p>
+    </div>
+    <footer class="entry-footer">
+      {{- partial "post_meta.html" . -}}
+    </footer>
+    <a class="entry-link" aria-label="post link to {{ .Title }}" href="{{ .RelPermalink }}"></a>
+  </article>
+  {{- end }}
+</div>
+{{- end }}
+
+{{- if and (not .Sections) (not .RegularPages) }}
+<p class="empty-hint">这里还没有内容，写好了就会出现在这儿。</p>
+{{- end }}
+
+{{- end }}

@@ -3,7 +3,7 @@ title: "做题+复习"
 date: 2026-11-12
 draft: false
 tags: ["NSSCTF", "刷题", "复习"]
-categories: ["Writeup"]
+categories: ["做题日常"]
 math: true
 summary: "就让我做一下一些NSSCTF的题目来复习一下之前学习的知识"
 ---

@@ -3,7 +3,7 @@ title: "低加密指数攻击"
 date: 2026-10-30
 draft: false
 tags: ["RSA", "低加密指数", "学习笔记"]
-categories: ["学习笔记"]
+categories: ["RSA"]
 math: true
 summary: "当 e 很小、明文又不太长时，m 的 e 次方可能还不到 n，直接开方就能还原明文。"
 ---

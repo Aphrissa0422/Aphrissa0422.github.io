@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,23 +35,23 @@
     color:var(--fg);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
     overflow:hidden;
-    transition:opacity .45s ease, transform .45s ease;
+    transition:opacity .45s ease, transform .45s ease, background-color .3s ease, color .3s ease;
   }
   body.leave{opacity:0; transform:scale(1.03);}
 
-  /* 背景图：淡，不抢字 */
+  /* 背景图：保留原色，用主题色蒙一层压淡 */
   .bg{
     position:fixed; inset:0;
     background:url("{{ "images/hero.jpg" | relURL }}") center center / cover no-repeat;
     pointer-events:none;
     z-index:0;
   }
-  /* 用主题色蒙一层：颜色保留，只降低存在感 */
   .bg::before{
     content:"";
     position:absolute; inset:0;
     background:var(--bg);
     opacity:var(--veil);
+    transition:opacity .3s ease;
   }
   .bg::after{
     content:"";
@@ -124,10 +124,31 @@
     .hint .desktop{display:none;}
     .hint .mobile{display:inline;}
   }
+
+  /* 右上角：深浅色切换 */
+  .theme-toggle{
+    position:fixed;
+    top:22px; right:24px;
+    z-index:2;
+    width:40px; height:40px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--dim);
+    border-radius:50%;
+    background:transparent;
+    color:var(--fg);
+    font-size:1.05rem;
+    line-height:1;
+    cursor:pointer;
+    opacity:.75;
+    transition:opacity .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .theme-toggle:hover{opacity:1; transform:rotate(18deg); border-color:var(--fg);}
 </style>
 </head>
 <body>
   <div class="bg"></div>
+
+  <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
 
   <main class="hero">
     <h1 class="title">Aphrissa’s blog</h1>
@@ -140,19 +161,36 @@
   </p>
 
 <script>
-  /* 跟随站点已选主题 */
+  /* ---------- 主题：跟随上次选择 / 系统 ---------- */
   (function () {
-    try {
-      var t = localStorage.getItem('pref-theme');
-      if (t === 'dark' || t === 'light') {
-        document.documentElement.setAttribute('data-theme', t);
-      } else {
-        document.documentElement.setAttribute('data-theme', 'auto');
-      }
-    } catch (e) {}
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var sun = '☀', moon = '☾';
+
+    function stored() {
+      try { return localStorage.getItem('pref-theme'); } catch (e) { return null; }
+    }
+    function effective() {
+      var s = stored();
+      if (s === 'dark' || s === 'light') return s;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function paint() {
+      root.setAttribute('data-theme', effective());
+      btn.textContent = effective() === 'dark' ? sun : moon;
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var next = effective() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('pref-theme', next); } catch (err) {}
+      root.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? sun : moon;
+    });
+    paint();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
   })();
 
-  /* 打字机：循环打出 just do it */
+  /* ---------- 打字机：循环打出 just do it ---------- */
   (function () {
     var el = document.getElementById('typed');
     var text = 'just do it';
@@ -167,9 +205,9 @@
     setTimeout(tick, 600);
   })();
 
-  /* 进入站点 */
+  /* ---------- 进入站点 ---------- */
   (function () {
-    var target = '{{ "posts/" | relURL }}';
+    var target = '{{ "notes/" | relURL }}';
     var entered = false;
     function enter() {
       if (entered) return;
@@ -177,7 +215,10 @@
       document.body.classList.add('leave');
       setTimeout(function () { location.href = target; }, 380);
     }
-    document.addEventListener('keydown', enter);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') return;
+      enter();
+    });
     document.addEventListener('click', enter);
     document.addEventListener('wheel', function (e) {
       if (e.deltaY > 10) enter();

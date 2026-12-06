@@ -3,7 +3,7 @@ title: "共享素数"
 date: 2026-10-26
 draft: false
 tags: ["RSA", "共享素数", "Writeup"]
-categories: ["Writeup"]
+categories: ["RSA"]
 math: true
 summary: "可以看到，题目使用了同一个p去进行运算"
 ---

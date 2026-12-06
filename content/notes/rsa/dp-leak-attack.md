@@ -3,7 +3,7 @@ title: "dp泄露攻击"
 date: 2026-10-31
 draft: false
 tags: ["RSA", "dp泄露", "学习笔记"]
-categories: ["学习笔记"]
+categories: ["RSA"]
 math: true
 summary: "dp是CRT-RSA中的量，是私钥的一部分"
 ---
