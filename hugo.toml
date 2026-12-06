@@ -89,6 +89,11 @@ enableGitInfo = false
 
 # ---- 导航菜单 ----
 [[menu.main]]
+  name = "首页"
+  url = "/"
+  weight = 0
+
+[[menu.main]]
   name = "做题日常"
   url = "/practice/"
   weight = 1
