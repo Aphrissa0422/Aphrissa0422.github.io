@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aphrissa’s blog</title>
+<meta name="description" content="Notes on CTF, cryptography, and the occasional rabbit hole.">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}">
+<style>
+  :root{
+    --bg:#1d1e20;
+    --fg:#f2f2f2;
+    --dim:rgba(242,242,242,.55);
+    --img-op:.18;
+  }
+  :root[data-theme="light"]{
+    --bg:#ffffff;
+    --fg:#1d1e20;
+    --dim:rgba(29,30,32,.55);
+    --img-op:.24;
+  }
+  @media (prefers-color-scheme: light){
+    :root[data-theme="auto"]{
+      --bg:#ffffff;
+      --fg:#1d1e20;
+      --dim:rgba(29,30,32,.55);
+      --img-op:.24;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    overflow:hidden;
+    transition:opacity .45s ease, transform .45s ease;
+  }
+  body.leave{opacity:0; transform:scale(1.03);}
+
+  /* 背景图：淡，不抢字 */
+  .bg{
+    position:fixed; inset:0;
+    background:url("{{ "images/hero.jpg" | relURL }}") center center / cover no-repeat;
+    opacity:var(--img-op);
+    filter:saturate(.82) contrast(.96) blur(1px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, transparent 30%, var(--bg) 100%);
+    opacity:.85;
+  }
+
+  .hero{
+    position:relative;
+    z-index:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1.1rem;
+    padding:0 6vw;
+    text-align:center;
+  }
+
+  .title{
+    margin:0;
+    font-family:"SimSun","Songti SC","Noto Serif SC",serif;
+    font-weight:700;
+    font-size:clamp(2.2rem, 7.2vw, 5.6rem);
+    letter-spacing:.02em;
+    line-height:1.15;
+    text-shadow:0 2px 24px rgba(0,0,0,.35);
+    animation:rise .9s ease both;
+  }
+
+  .typed{
+    margin:0;
+    height:2.2em;
+    font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+    font-size:clamp(.95rem, 2vw, 1.5rem);
+    letter-spacing:.22em;
+    color:var(--dim);
+    animation:rise .9s .15s ease both;
+  }
+  .caret{
+    display:inline-block;
+    width:2px;
+    height:1.05em;
+    margin-left:3px;
+    background:currentColor;
+    vertical-align:-.15em;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+  .hint{
+    position:fixed;
+    left:0; right:0;
+    bottom:7vh;
+    z-index:1;
+    margin:0;
+    font-size:.85rem;
+    letter-spacing:.25em;
+    color:var(--dim);
+    text-align:center;
+    animation:float 2.4s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0); opacity:.55} 50%{transform:translateY(-6px); opacity:1}}
+
+  .hint .mobile{display:none;}
+  @media (hover:none) and (pointer:coarse){
+    .hint .desktop{display:none;}
+    .hint .mobile{display:inline;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="hero">
+    <h1 class="title">Aphrissa’s blog</h1>
+    <p class="typed"><span id="typed"></span><span class="caret"></span></p>
+  </main>
+
+  <p class="hint" id="hint">
+    <span class="desktop">按任意键进入</span>
+    <span class="mobile">上滑进入</span>
+  </p>
+
+<script>
+  /* 跟随站点已选主题 */
+  (function () {
+    try {
+      var t = localStorage.getItem('pref-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      } else {
+        document.documentElement.setAttribute('data-theme', 'auto');
+      }
+    } catch (e) {}
+  })();
+
+  /* 打字机：循环打出 just do it */
+  (function () {
+    var el = document.getElementById('typed');
+    var text = 'just do it';
+    var i = 0, dir = 1;
+    function tick() {
+      i += dir;
+      el.textContent = text.slice(0, i);
+      if (i >= text.length) { dir = -1; return setTimeout(tick, 1500); }
+      if (i <= 0) { dir = 1; return setTimeout(tick, 600); }
+      setTimeout(tick, dir > 0 ? 110 : 55);
+    }
+    setTimeout(tick, 600);
+  })();
+
+  /* 进入站点 */
+  (function () {
+    var target = '{{ "posts/" | relURL }}';
+    var entered = false;
+    function enter() {
+      if (entered) return;
+      entered = true;
+      document.body.classList.add('leave');
+      setTimeout(function () { location.href = target; }, 380);
+    }
+    document.addEventListener('keydown', enter);
+    document.addEventListener('click', enter);
+    document.addEventListener('wheel', function (e) {
+      if (e.deltaY > 10) enter();
+    }, { passive: true });
+
+    var startY = null;
+    document.addEventListener('touchstart', function (e) {
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (startY !== null && startY - e.changedTouches[0].clientY > 60) enter();
+      startY = null;
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>

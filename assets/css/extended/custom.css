@@ -159,3 +159,23 @@
   font-size: 0.9rem;
   color: var(--secondary);
 }
+/* ===== 全站淡背景图：只在留白处隐约可见，不压正文 ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url("/images/hero.jpg") center center / cover no-repeat fixed;
+  opacity: .07;
+  pointer-events: none;
+}
+
+.header,
+.main,
+.footer,
+#sidebar,
+.site-stats,
+.top-link {
+  position: relative;
+  z-index: 1;
+}
