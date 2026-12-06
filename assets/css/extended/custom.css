@@ -774,6 +774,15 @@ samp,
 }
 
 /* ===== 文章底部三块：资料卡 / 最新 / 相关 ===== */
+:root {
+  --pe-accent: #4a7c74;
+  --pe-accent-hover: #559087;
+}
+
+html[data-theme="dark"] {
+  --pe-accent: #33564f;
+  --pe-accent-hover: #3d675f;
+}
 .pe-author {
   text-align: center;
 }
@@ -812,7 +821,7 @@ samp,
   margin: 0 0 12px;
   padding: 9px 12px;
   border-radius: 10px;
-  background: #f06292;
+  background: var(--pe-accent);
   color: #fff;
   font-size: .84rem;
   font-weight: 600;
@@ -821,7 +830,7 @@ samp,
 }
 
 .pe-follow:hover {
-  filter: brightness(1.08);
+  background: var(--pe-accent-hover);
   color: #fff;
 }
 
