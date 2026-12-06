@@ -5,10 +5,14 @@ draft: false
 tags: ["ISCC", "费马分解", "RSA", "Writeup"]
 categories: ["ISCC公开赛"]
 math: true
+ShowToc: false
 summary: "n 的两个因子挨得太近，费马分解一步到位——但别忘了题目要的是十进制数。"
 ---
 
 <img width="529" height="353" alt="image" src="/images/posts/nssctf-review-3.png" />
+
+<details class="solution">
+<summary>💡 思路与解答（点击展开）</summary>
 
 ### 思路
 
@@ -66,3 +70,5 @@ else:
 审题还是第一啊
 
 后面再遇到这种题目的时候，就直接先尝试费马分解，再尝试可以用工具爆破的其他类型
+
+</details>

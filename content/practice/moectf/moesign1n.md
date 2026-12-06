@@ -5,6 +5,7 @@ draft: false
 tags: ["MoeCTF", "RSA", "同态", "pwntools", "Writeup"]
 categories: ["Moectf"]
 math: true
+ShowToc: false
 summary: "服务端只认 b'MoeCTF 2026'，又禁止直接加密它。用 RSA 乘法同态把明文拆成 2 和 M/2，分别加密再相乘，一次绕过检查。"
 ---
 
@@ -54,6 +55,12 @@ while 1:
         print("invalid input!")
         continue
 ```
+
+
+> **flag**：`moectf{0p3n_4_d00r_70_7h3_w0r1d_0f_m0d3rn_cryp706r4phy}`
+
+<details class="solution">
+<summary>💡 思路与解答（点击展开）</summary>
 
 ## 二、思路
 
@@ -169,3 +176,5 @@ print(io.recvall(timeout=5).decode(errors="replace"))
 | 提示 | 题目里是 `encrtpt?`（拼错了），`recvuntil` 要照抄 |
 
 封装函数是真的好用——主流程只剩 `cA * cB` 一行。
+
+</details>

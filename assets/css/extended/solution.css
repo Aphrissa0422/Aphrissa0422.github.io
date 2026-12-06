@@ -1,0 +1,47 @@
+
+/* ===== writeup 折叠：思路与解答 ===== */
+details.solution {
+  margin: 28px 0 8px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--entry);
+}
+
+details.solution summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+
+details.solution summary::-webkit-details-marker {
+  display: none;
+}
+
+details.solution summary::after {
+  content: "▾";
+  float: right;
+  opacity: .6;
+  transition: transform .2s ease;
+}
+
+details.solution[open] summary::after {
+  transform: rotate(180deg);
+}
+
+details.solution[open] {
+  padding-bottom: 14px;
+}
+
+details.solution > *:not(summary) {
+  margin-top: .9em;
+}
+
+details.solution h2,
+details.solution h3 {
+  margin-top: 1.2em;
+}
