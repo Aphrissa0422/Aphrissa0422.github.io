@@ -198,3 +198,28 @@ body::before {
   max-width: 22px !important;
   max-height: 22px !important;
 }
+
+/* ===== 移动端性能优化 ===== */
+@media (max-width: 900px) {
+  /* fixed 背景在手机上会触发大量重绘，换成滚动 + 小图 */
+  body::before {
+    background-image: url("/images/hero-small.jpg");
+    background-attachment: scroll;
+    opacity: .05;
+  }
+
+  /* 关掉卡片的 hover 位移、阴影过渡 */
+  .subsection-card {
+    transition: none;
+  }
+  .subsection-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* 文章卡片不做重绘 */
+.post-entry {
+  content-visibility: auto;
+  contain-intrinsic-size: 120px;
+}
