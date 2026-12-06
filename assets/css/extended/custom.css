@@ -291,3 +291,38 @@ body::before {
 body.gsearch-open {
   overflow: hidden;
 }
+
+/* ===== 主题切换：柔和过渡 ===== */
+html,
+body,
+.header,
+.footer,
+.main,
+.post-entry,
+.first-entry,
+.post-content,
+.toc,
+.top-link,
+pre,
+code,
+blockquote,
+table,
+th,
+td,
+.subsection-card,
+.drawer,
+.drawer-btn,
+.drawer-mask,
+#sidebar,
+.site-stats,
+.menu a,
+.logo a,
+.paginav {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+/* 切换瞬间给整页一个轻微的淡入，避免局部跳变 */
+html.theme-fading body {
+  transition: opacity .35s ease, background-color .35s ease, color .35s ease;
+  opacity: .55;
+}
