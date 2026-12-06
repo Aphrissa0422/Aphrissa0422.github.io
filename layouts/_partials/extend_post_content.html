@@ -6,3 +6,51 @@
   </span>
 </p>
 {{- end }}
+
+{{- if in (slice "practice" "notes") .Section }}
+{{- $related := slice }}
+{{- $generic := slice "笔记" "Writeup" "工具" "Python" "MoeCTF" "HnuCTF" "ISCC" "NSSCTF" }}
+{{- with complement $generic .Params.tags }}
+  {{- $tags := . }}
+  {{- $related = first 5 (where (where (where site.RegularPages "Section" "in" (slice "practice" "notes")) "Params.tags" "intersect" $tags) "RelPermalink" "ne" $.RelPermalink) }}
+{{- end }}
+{{- $all := where site.RegularPages "Section" "in" (slice "practice" "notes") }}
+{{- $latest := first 5 (where $all.ByDate.Reverse "RelPermalink" "ne" .RelPermalink) }}
+
+<div class="post-extras">
+  <section class="pe-card pe-author">
+    <h3>我的信息</h3>
+    <img class="pe-avatar" src="{{ "images/avatar.jpg" | relURL }}" alt="Aphrissa">
+    <p class="pe-name">Aphrissa</p>
+    <p class="pe-bio">CTF player · Crypto</p>
+    <ul class="pe-links">
+      <li><a href="{{ "" | relURL }}">首页</a></li>
+      <li><a href="{{ "tags/" | relURL }}">标签</a></li>
+      <li><a href="{{ "archives/" | relURL }}">归档</a></li>
+      <li><a href="{{ "about/" | relURL }}">关于</a></li>
+    </ul>
+  </section>
+
+  <section class="pe-card pe-latest">
+    <h3>最新文章</h3>
+    <ul class="pe-list">
+      {{- range $latest }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="pe-card pe-related">
+    <h3>标签相关</h3>
+    {{- if $related }}
+    <ul class="pe-list">
+      {{- range $related }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="pe-empty">这篇暂时没有同标签的文章。</p>
+    {{- end }}
+  </section>
+</div>
+{{- end }}

@@ -661,3 +661,114 @@ samp,
   font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas,
     "SF Mono", Menlo, Monaco, "Courier New", monospace !important;
 }
+
+/* ===== 文章底部：我的信息 / 最新文章 / 标签相关 ===== */
+.post-extras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 2.6em 0 1.4em;
+}
+
+.pe-card {
+  padding: 16px 16px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--entry);
+  font-size: .86rem;
+}
+
+.pe-card h3 {
+  margin: 0 0 12px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--secondary);
+}
+
+.pe-author {
+  text-align: center;
+}
+
+.pe-avatar {
+  display: block;
+  margin: 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pe-name {
+  margin: 8px 0 2px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.pe-bio {
+  margin: 0 0 10px;
+  color: var(--secondary);
+  font-size: .78rem;
+}
+
+.pe-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.pe-links a {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: .75rem;
+}
+
+.pe-links a:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pe-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pe-list li {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+
+.pe-list li:last-child {
+  margin-bottom: 0;
+}
+
+.pe-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: .84rem;
+}
+
+.pe-list a:hover {
+  text-decoration: underline;
+}
+
+.pe-empty {
+  margin: 0;
+  color: var(--secondary);
+  font-size: .8rem;
+}
+
+@media (max-width: 860px) {
+  .post-extras {
+    grid-template-columns: 1fr;
+  }
+}
