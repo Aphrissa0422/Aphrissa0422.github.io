@@ -11,20 +11,20 @@
     --bg:#1d1e20;
     --fg:#f2f2f2;
     --dim:rgba(242,242,242,.55);
-    --img-op:.18;
+    --veil:.72;
   }
   :root[data-theme="light"]{
     --bg:#ffffff;
     --fg:#1d1e20;
     --dim:rgba(29,30,32,.55);
-    --img-op:.24;
+    --veil:.66;
   }
   @media (prefers-color-scheme: light){
     :root[data-theme="auto"]{
       --bg:#ffffff;
       --fg:#1d1e20;
       --dim:rgba(29,30,32,.55);
-      --img-op:.24;
+      --veil:.66;
     }
   }
   *{box-sizing:border-box;}
@@ -43,16 +43,21 @@
   .bg{
     position:fixed; inset:0;
     background:url("{{ "images/hero.jpg" | relURL }}") center center / cover no-repeat;
-    opacity:var(--img-op);
-    filter:saturate(.82) contrast(.96) blur(1px);
     pointer-events:none;
     z-index:0;
+  }
+  /* 用主题色蒙一层：颜色保留，只降低存在感 */
+  .bg::before{
+    content:"";
+    position:absolute; inset:0;
+    background:var(--bg);
+    opacity:var(--veil);
   }
   .bg::after{
     content:"";
     position:absolute; inset:0;
-    background:radial-gradient(ellipse at center, transparent 30%, var(--bg) 100%);
-    opacity:.85;
+    background:radial-gradient(ellipse at center, transparent 45%, var(--bg) 100%);
+    opacity:.45;
   }
 
   .hero{
@@ -155,8 +160,8 @@
     function tick() {
       i += dir;
       el.textContent = text.slice(0, i);
-      if (i >= text.length) { dir = -1; return setTimeout(tick, 2200); }
-      if (i <= 0) { dir = 1; return setTimeout(tick, 900); }
+      if (i >= text.length) { dir = -1; return setTimeout(tick, 4500); }
+      if (i <= 0) { dir = 1; return setTimeout(tick, 1000); }
       setTimeout(tick, dir > 0 ? 190 : 90);
     }
     setTimeout(tick, 600);
