@@ -166,7 +166,7 @@ body::before {
   inset: 0;
   z-index: 0;
   background: url("/images/hero.jpg") center center / cover no-repeat fixed;
-  opacity: .07;
+  opacity: .16;
   pointer-events: none;
 }
 
@@ -205,7 +205,7 @@ body::before {
   body::before {
     background-image: url("/images/hero-small.jpg");
     background-attachment: scroll;
-    opacity: .05;
+    opacity: .22;
   }
 
   /* 关掉卡片的 hover 位移、阴影过渡 */
@@ -472,5 +472,16 @@ html {
   }
   .header {
     padding-left: 60px;
+  }
+}
+
+/* ===== 正文页背景更淡，保证阅读 ===== */
+body:not(.list)::before {
+  opacity: .10;
+}
+
+@media (max-width: 900px) {
+  body:not(.list)::before {
+    opacity: .14;
   }
 }
