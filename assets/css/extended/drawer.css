@@ -202,3 +202,51 @@
     overflow: hidden;
   }
 }
+
+  /* 抽屉打开时隐藏左上角汉堡，改用抽屉内的关闭按钮 */
+  body.drawer-open .mobile-search-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body.drawer-open .drawer-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .drawer-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--secondary);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .drawer-close:active {
+    background: var(--entry);
+  }
+
+  .drawer {
+    padding-top: 58px;
+  }
+
+  .drawer-head {
+    padding: 0 4px 16px;
+  }
+
+  .drawer-head img {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }

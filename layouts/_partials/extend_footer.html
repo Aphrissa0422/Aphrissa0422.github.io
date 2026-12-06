@@ -42,6 +42,8 @@
 <div id="drawer-mask" class="drawer-mask" hidden></div>
 
 <aside id="drawer" class="drawer" aria-hidden="true">
+  <button class="drawer-close" id="drawer-close" aria-label="关闭目录">×</button>
+
   <div class="drawer-head">
     <img src="{{ "images/avatar.jpg" | relURL }}" alt="">
     <div>
@@ -105,6 +107,8 @@
         drawer.classList.contains('open') ? close() : open();
       });
       mask.addEventListener('click', close);
+      var drawerClose = document.getElementById('drawer-close');
+      if (drawerClose) drawerClose.addEventListener('click', close);
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') close();
       });
