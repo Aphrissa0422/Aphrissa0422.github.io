@@ -37,8 +37,9 @@
     overflow:hidden;
     transition:opacity .45s ease, transform .45s ease, background-color .35s ease, color .35s ease;
   }
-  body.leave .hero{opacity:0; transform:translateY(-8px);}
-  .hero{transition:opacity .25s ease, transform .25s ease;}
+  body.leave .hero{opacity:0;}
+  .hero{transition:opacity .55s ease;}
+  body.leave .entry-nav,body.leave .landing-bar{opacity:.35;transition:opacity .55s ease;}
 
   /* 背景图：保留原色，用主题色蒙一层压淡 */
   .bg{
@@ -552,7 +553,7 @@
       if (entered) return;
       entered = true;
       document.body.classList.add('leave');
-      setTimeout(function () { location.href = target; }, 240);
+      setTimeout(function () { location.href = target; }, 480);
     }
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') return;
