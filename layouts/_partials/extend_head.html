@@ -5,6 +5,11 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 {{ end }}
 
+{{- /* 访问统计：不蒜子（零配置） */ -}}
+{{- if and site.Params.busuanzi site.Params.busuanzi.enable }}
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+{{- end }}
+
 {{- /* 访问统计：Umami（填了 websiteId 才输出） */ -}}
 {{- with site.Params.umami }}
 {{- if .websiteId }}

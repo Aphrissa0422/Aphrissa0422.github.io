@@ -85,6 +85,23 @@ data-category-id="DIC_kwDOxxxxxxxx"
 
 ---
 
+## 二点五、不蒜子（默认已开启，零配置）
+
+hugo.toml 里：
+
+```toml
+[params.busuanzi]
+  enable = true
+```
+
+开启后：
+
+- 每篇文章底部显示「本文已被阅读 N 次」
+- 页脚显示「访问 N 次 · 访客 N 人」
+
+数据来自公开的不蒜子服务，**不用注册、不用填 ID**。
+不想要就把 enable 改成 alse。
+
 ## 三、文章配图
 
 图片放在 `static/images/`，文章里这样引用：

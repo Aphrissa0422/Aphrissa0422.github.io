@@ -2,7 +2,7 @@
 {{- with site.Params.giscus }}
 {{- if and .repoId .categoryId }}
 <div class="comments-wrap">
-  <h2 class="comments-title">Comments</h2>
+  <h2 class="comments-title">评论</h2>
   <script src="https://giscus.app/client.js"
           data-repo="{{ .repo }}"
           data-repo-id="{{ .repoId }}"
@@ -42,5 +42,14 @@
     });
   })();
 </script>
+{{- else }}
+<div class="comments-wrap">
+  <h2 class="comments-title">评论</h2>
+  <p class="comments-fallback">
+    对这篇文章有想法？欢迎到
+    <a href="https://github.com/{{ site.Params.giscus.repo }}/discussions" target="_blank" rel="noopener">GitHub 讨论区</a>
+    一起交流。
+  </p>
+</div>
 {{- end }}
 {{- end }}

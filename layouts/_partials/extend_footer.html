@@ -4,9 +4,18 @@
   <h3>Aphrissa</h3>
   <p>CTF player · Crypto</p>
   <ul class="sidebar-links">
-    <li><a href="{{ "posts/" | relURL }}">Posts</a></li>
-    <li><a href="{{ "about/" | relURL }}">About</a></li>
-    <li><a href="{{ "search/" | relURL }}">Search</a></li>
+    <li><a href="{{ "posts/" | relURL }}">文章</a></li>
+    <li><a href="{{ "about/" | relURL }}">关于</a></li>
+    <li><a href="{{ "search/" | relURL }}">搜索</a></li>
     <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
   </ul>
 </aside>
+
+{{- /* 站点访问统计（不蒜子），显示在页脚上方 */ -}}
+{{- if and site.Params.busuanzi site.Params.busuanzi.enable }}
+<div class="site-stats">
+  <span id="busuanzi_container_site_pv">访问 <span id="busuanzi_value_site_pv">…</span> 次</span>
+  <span class="dot">·</span>
+  <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv">…</span> 人</span>
+</div>
+{{- end }}

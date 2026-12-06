@@ -119,3 +119,43 @@
     color: var(--primary);
   }
 }
+
+/* ===== 阅读量 / 站点统计（不蒜子） ===== */
+.post-views {
+  margin-top: 1.6em;
+  padding-top: 0.8em;
+  border-top: 1px dashed var(--border);
+  font-size: 0.82rem;
+  color: var(--secondary);
+}
+
+.site-stats {
+  max-width: var(--main-width);
+  margin: 0 auto 12px;
+  padding: 0 24px;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  text-align: center;
+}
+
+.site-stats .dot {
+  margin: 0 6px;
+  opacity: 0.6;
+}
+
+/* ===== 评论 ===== */
+.comments-wrap {
+  margin-top: 2.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--border);
+}
+
+.comments-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.8em;
+}
+
+.comments-fallback {
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
