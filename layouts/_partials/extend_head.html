@@ -1,0 +1,27 @@
+{{- /* 数学公式 KaTeX */ -}}
+{{ if or .Params.math .Site.Params.math }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+{{ end }}
+
+{{- /* 访问统计：Umami（填了 websiteId 才输出） */ -}}
+{{- with site.Params.umami }}
+{{- if .websiteId }}
+<script defer src="{{ .src | default "https://cloud.umami.is/script.js" }}"
+        data-website-id="{{ .websiteId }}"></script>
+{{- end }}
+{{- end }}
+
+{{- /* 访问统计：Google Analytics 4（填了 id 才输出） */ -}}
+{{- with site.Params.ga4 }}
+{{- if .id }}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ .id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ .id }}');
+</script>
+{{- end }}
+{{- end }}

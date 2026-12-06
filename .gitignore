@@ -1,0 +1,11 @@
+# Hugo 构建产物与本地文件
+public/
+resources/_gen/
+.hugo_build.lock
+hugo.toml.bak
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

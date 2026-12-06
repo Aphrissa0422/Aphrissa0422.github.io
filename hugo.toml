@@ -1,0 +1,132 @@
+baseURL = 'https://aphirissa0422.github.io/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh'
+title = "Aphrissa's Blog"
+theme = 'PaperMod'
+
+enableRobotsTXT = true
+enableEmoji = true
+enableGitInfo = false
+
+[pagination]
+  pagerSize = 10
+
+# 让首页额外输出 index.json（站内搜索用）
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  description = "Notes on CTF, cryptography, and the occasional rabbit hole."
+  author = "Aphrissa"
+  math = true
+  images = ["images/avatar.jpg"]
+
+  # ---- 主题与交互 ----
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  ShowShareButtons = true
+  ShowLastMod = true
+  ShowFullTextinRSS = true
+  DateFormat = "2006-01-02"
+  disableSpecial1stPost = true
+
+  # 首页不放个人名片（个人资料在右侧边栏）
+  [params.profileMode]
+    enabled = false
+
+  # ---- “建议修改”直达 GitHub ----
+  [params.editPost]
+    URL = "https://github.com/Aphirissa0422/Aphirissa0422.github.io/edit/master/content/"
+    Text = "Suggest an edit"
+
+  # ---- 社交图标 ----
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/Aphirissa0422"
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  # ---- 站内搜索 ----
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    minMatchCharLength = 1
+    limit = 10
+    keys = ["title", "permalink", "summary", "content"]
+
+  # ---- 评论开关（填好下面的 giscus id 才会真正渲染）----
+  comments = true
+
+  [params.giscus]
+    repo = "Aphirissa0422/Aphirissa0422.github.io"
+    repoId = ""
+    category = "General"
+    categoryId = ""
+    mapping = "pathname"
+    reactionsEnabled = "1"
+    inputPosition = "bottom"
+    lang = "zh-CN"
+
+  # ---- 访问统计：Umami ----
+  [params.umami]
+    websiteId = ""
+    src = "https://cloud.umami.is/script.js"
+
+  # ---- 访问统计：Google Analytics 4 ----
+  [params.ga4]
+    id = ""
+
+# ---- 导航菜单 ----
+[[menu.main]]
+  name = "Posts"
+  url = "/posts/"
+  weight = 1
+
+[[menu.main]]
+  name = "Archives"
+  url = "/archives/"
+  weight = 2
+
+[[menu.main]]
+  name = "Categories"
+  url = "/categories/"
+  weight = 3
+
+[[menu.main]]
+  name = "Tags"
+  url = "/tags/"
+  weight = 4
+
+[[menu.main]]
+  name = "Search"
+  url = "/search/"
+  weight = 5
+
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 6
+
+# ---- Markdown 渲染 ----
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    codeFences = true

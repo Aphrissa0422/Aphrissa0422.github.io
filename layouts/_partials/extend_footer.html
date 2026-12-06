@@ -1,0 +1,12 @@
+{{- /* 右侧固定侧边栏：个人资料从这里展示，不占主页篇幅 */ -}}
+<aside id="sidebar" aria-label="About the author">
+  <img src="{{ "images/avatar.jpg" | relURL }}" alt="Aphrissa avatar">
+  <h3>Aphrissa</h3>
+  <p>CTF player · Crypto</p>
+  <ul class="sidebar-links">
+    <li><a href="{{ "posts/" | relURL }}">Posts</a></li>
+    <li><a href="{{ "about/" | relURL }}">About</a></li>
+    <li><a href="{{ "search/" | relURL }}">Search</a></li>
+    <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+  </ul>
+</aside>

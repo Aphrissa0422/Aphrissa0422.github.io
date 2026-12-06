@@ -1,0 +1,121 @@
+/* ===== 代码块：更适合长脚本阅读 ===== */
+.post-content pre {
+  border-radius: 8px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.post-content pre code {
+  padding: 0;
+}
+
+/* 行内代码 */
+.post-content code {
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/* ===== 表格：Crypto 笔记里用得很多 ===== */
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 1.2em 0;
+}
+
+.post-content table th {
+  background: var(--code-bg);
+  font-weight: 600;
+  text-align: left;
+}
+
+.post-content table th,
+.post-content table td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+}
+
+.post-content table tr:nth-child(even) td {
+  background: var(--entry);
+}
+
+/* ===== 引用块：用来强调“结论/坑” ===== */
+.post-content blockquote {
+  border-inline-start: 4px solid var(--primary);
+  background: var(--entry);
+  padding: 0.6em 1em;
+  border-radius: 0 6px 6px 0;
+}
+
+/* ===== 目录 ===== */
+.toc {
+  border-radius: 8px;
+}
+
+/* ===== 标签 ===== */
+.post-tags a,
+.terms-tags a {
+  margin: 2px 4px 2px 0;
+}
+
+/* ===== 右侧固定侧边栏（个人资料） ===== */
+#sidebar {
+  display: none;
+}
+
+@media (min-width: 1500px) {
+  #sidebar {
+    display: block;
+    position: fixed;
+    top: 110px;
+    right: 28px;
+    width: 210px;
+    padding: 18px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--entry);
+    text-align: center;
+    font-size: 0.85rem;
+    z-index: 10;
+  }
+
+  #sidebar img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  #sidebar h3 {
+    margin: 10px 0 2px;
+    font-size: 1rem;
+  }
+
+  #sidebar p {
+    margin: 0 0 10px;
+    color: var(--secondary);
+    font-size: 0.8rem;
+  }
+
+  #sidebar .sidebar-links {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--border);
+    text-align: left;
+  }
+
+  #sidebar .sidebar-links li {
+    margin: 6px 0;
+  }
+
+  #sidebar .sidebar-links a {
+    color: var(--secondary);
+    font-size: 0.85rem;
+  }
+
+  #sidebar .sidebar-links a:hover {
+    color: var(--primary);
+  }
+}
