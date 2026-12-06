@@ -990,7 +990,7 @@ html[data-theme="light"] body::after {
 @media (max-width: 900px) {
   body::before {
     background-image: url("/images/hero-small.jpg") !important;
-    background-position: 36% center !important;
+    background-position: 44% center !important;
   }
   body::after {
     opacity: .70;
