@@ -12,8 +12,6 @@ summary: "n 的两个因子挨得太近，费马分解一步到位——但别�
 
 <img width="529" height="353" alt="image" src="/images/posts/nssctf-review-3.png" />
 
-> **答案（十进制）**：`433204195324538614404053`
-
 <details class="solution">
 <summary>💡 思路与解答（点击展开）</summary>
 
@@ -32,6 +30,8 @@ yafu还没配置，就直接随便找了一个网站试试看
 费马分解走起了啊
 
 谁还去网站上面爆破啊
+
+> **答案（十进制）**：`433204195324538614404053`
 
 ### exp
 

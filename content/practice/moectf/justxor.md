@@ -31,8 +31,6 @@ print(enc)
 # enc = b'it\x0bM\xfa-\xe3T{\xaa\x0f@\xa2\xf1@\xbd\x86e\x85\x9e\xfcp_o\x8f\xccd\x13\xceW\x13\x14\x11\x055b\xcbk\xa0'
 ```
 
-> **flag**：`moectf{a_simple_sequence_problem_for_u}`
-
 <details class="solution">
 <summary>💡 思路与解答（点击展开）</summary>
 
@@ -87,6 +85,8 @@ $$\boxed{a_k = 2 \cdot 3^{k-1} - 1}$$
 $$\text{key} = a_n = 2 \cdot 3^{n-1} - 1 \pmod M$$
 
 $3^{n-1}$ 用**快速幂**算，`pow(3, n-1, M)` 一行搞定——O(log n) 次乘法，瞬间出结果。
+
+> **flag**：`moectf{a_simple_sequence_problem_for_u}`
 
 ## 四、exp
 

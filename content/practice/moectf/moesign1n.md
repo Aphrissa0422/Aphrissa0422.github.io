@@ -57,8 +57,6 @@ while 1:
 ```
 
 
-> **flag**：`moectf{0p3n_4_d00r_70_7h3_w0r1d_0f_m0d3rn_cryp706r4phy}`
-
 <details class="solution">
 <summary>💡 思路与解答（点击展开）</summary>
 
@@ -119,6 +117,8 @@ context.log_level = "info"     # 坏了就换 "debug"，能看见每个字节
 ```
 
 再用 `remote(HOST, PORT)` 连上去，靠 `recvuntil()` 等菜单、`sendline()` 发数据、`recvline()` 收结果。细节都记在 [pwntools 入门笔记](/notes/python-tools/pwntools-note/) 里了。
+
+> **flag**：`moectf{0p3n_4_d00r_70_7h3_w0r1d_0f_m0d3rn_cryp706r4phy}`
 
 ## 五、exp
 
