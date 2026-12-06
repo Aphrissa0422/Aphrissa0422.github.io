@@ -69,7 +69,7 @@
     display: block;
     position: fixed;
     top: 110px;
-    right: 28px;
+    right: max(24px, calc(50vw - 624px));
     width: 210px;
     padding: 18px 16px;
     border: 1px solid var(--border);
@@ -173,7 +173,6 @@ body::before {
 .header,
 .main,
 .footer,
-#sidebar,
 .site-stats,
 .top-link {
   position: relative;
