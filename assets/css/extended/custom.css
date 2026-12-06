@@ -223,3 +223,71 @@ body::before {
   content-visibility: auto;
   contain-intrinsic-size: 120px;
 }
+
+/* ===== 全站搜索浮层 ===== */
+.gsearch {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, .55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 16px;
+}
+
+.gsearch[hidden] {
+  display: none;
+}
+
+.gsearch-box {
+  width: 100%;
+  max-width: 560px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  overflow: hidden;
+}
+
+#gsearch-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  font-size: 1rem;
+  color: var(--primary);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+#gsearch-results {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+#gsearch-results li a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: .92rem;
+}
+
+#gsearch-results li a:hover {
+  background: var(--entry);
+}
+
+#gsearch-results .gs-empty {
+  padding: 10px 12px;
+  color: var(--secondary);
+  font-size: .85rem;
+}
+
+body.gsearch-open {
+  overflow: hidden;
+}

@@ -54,7 +54,7 @@
       <a href="{{ "" | relURL }}">首页</a>
       <a href="{{ "tags/" | relURL }}">标签</a>
       <a href="{{ "archives/" | relURL }}">归档</a>
-      <a href="{{ "search/" | relURL }}">搜索</a>
+      <a href="#" id="gsearch-open">搜索</a>
       <a href="{{ "about/" | relURL }}">关于</a>
     </div>
   </nav>
@@ -106,3 +106,65 @@
   <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv">…</span> 人</span>
 </div>
 {{- end }}
+
+{{- /* 全站搜索浮层：按 / 或 Ctrl+K 随时打开 */ -}}
+<div id="gsearch" class="gsearch" hidden>
+  <div class="gsearch-box" role="dialog" aria-label="站内搜索">
+    <input id="gsearch-input" type="text" placeholder="输入关键词搜索…（Esc 关闭）" autocomplete="off" spellcheck="false">
+    <ul id="gsearch-results"></ul>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var overlay = document.getElementById('gsearch');
+    var input = document.getElementById('gsearch-input');
+    var list = document.getElementById('gsearch-results');
+    var data = null, loading = false;
+
+    function open() {
+      overlay.hidden = false;
+      document.body.classList.add('gsearch-open');
+      input.focus();
+      if (!data && !loading) {
+        loading = true;
+        fetch('/index.json')
+          .then(function (r) { return r.json(); })
+          .then(function (d) { data = d; loading = false; render(input.value); })
+          .catch(function () { loading = false; list.innerHTML = '<li class="gs-empty">索引加载失败</li>'; });
+      }
+    }
+    function close() {
+      overlay.hidden = true;
+      document.body.classList.remove('gsearch-open');
+    }
+    function render(q) {
+      q = (q || '').trim().toLowerCase();
+      if (!data) return;
+      if (!q) { list.innerHTML = '<li class="gs-empty">输入关键词开始搜索</li>'; return; }
+      var hits = data.filter(function (it) {
+        return (it.title || '').toLowerCase().indexOf(q) >= 0 ||
+               (it.content || '').toLowerCase().indexOf(q) >= 0;
+      }).slice(0, 10);
+      if (!hits.length) { list.innerHTML = '<li class="gs-empty">没有找到相关内容</li>'; return; }
+      list.innerHTML = hits.map(function (it) {
+        return '<li><a href="' + it.permalink + '">' + it.title + '</a></li>';
+      }).join('');
+    }
+
+    input.addEventListener('input', function () { render(input.value); });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+
+    document.addEventListener('keydown', function (e) {
+      var tag = (document.activeElement || {}).tagName || '';
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); open(); }
+      else if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); open(); }
+      else if (e.key === 'Escape' && !overlay.hidden) { close(); }
+    });
+
+    var trigger = document.getElementById('gsearch-open');
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+
+    if (location.hash === '#search') open();
+  })();
+</script>
