@@ -87,6 +87,84 @@
   @media (max-width:640px){
     .entry-nav{top:auto; bottom:16vh; left:0; right:0; justify-content:center; gap:14px; max-width:none;}
   }
+  /* 手机端：首页汉堡 + 抽屉 */
+  .hero-menu-btn{display:none;}
+  .hero-mask,.hero-drawer{display:none;}
+
+  @media (max-width:640px){
+    .entry-nav{display:none;}
+
+    .hero-menu-btn{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:5px;
+      position:fixed;
+      top:18px; left:18px;
+      z-index:8;
+      width:40px; height:40px;
+      padding:0 9px;
+      border:1px solid var(--dim);
+      border-radius:10px;
+      background:transparent;
+      cursor:pointer;
+    }
+    .hero-menu-btn span{
+      display:block; height:2px; width:100%;
+      border-radius:2px; background:var(--fg);
+      transition:transform .25s ease, opacity .2s ease;
+    }
+    body.hero-menu-open .hero-menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    body.hero-menu-open .hero-menu-btn span:nth-child(2){opacity:0;}
+    body.hero-menu-open .hero-menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+    .hero-mask{
+      display:block;
+      position:fixed; inset:0;
+      z-index:6;
+      background:rgba(0,0,0,.55);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .28s ease;
+    }
+    .hero-mask.open{opacity:1; pointer-events:auto;}
+
+    .hero-drawer{
+      display:block;
+      position:fixed;
+      top:0; left:0; bottom:0;
+      width:76vw; max-width:300px;
+      z-index:7;
+      padding:64px 18px 28px;
+      overflow-y:auto;
+      background:var(--bg);
+      border-right:1px solid var(--dim);
+      transform:translateX(-102%);
+      transition:transform .28s ease;
+    }
+    .hero-drawer.open{transform:none;}
+
+    .hero-drawer a{
+      display:block;
+      padding:11px 8px;
+      color:var(--fg);
+      text-decoration:none;
+      font-size:.95rem;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .hero-drawer .hd-group{margin-bottom:10px;}
+    .hero-drawer .hd-children a{
+      padding-left:20px;
+      font-size:.85rem;
+      color:var(--dim);
+    }
+    .hero-drawer .hd-label{
+      padding:8px 8px 4px;
+      font-size:.75rem;
+      letter-spacing:.1em;
+      color:var(--dim);
+    }
+  }
   .hero{
     position:relative;
     z-index:1;
@@ -183,6 +261,32 @@
     {{- end }}
   </nav>
 
+  <button id="hero-menu-btn" class="hero-menu-btn" aria-label="打开目录">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div id="hero-mask" class="hero-mask"></div>
+
+  <aside id="hero-drawer" class="hero-drawer">
+    {{- range site.Sections }}
+    <div class="hd-group">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Sections }}
+      <div class="hd-children">
+        {{- range . }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+    <div class="hd-label">更多</div>
+    <a href="{{ "tags/" | relURL }}">标签</a>
+    <a href="{{ "archives/" | relURL }}">归档</a>
+    <a href="{{ "search/" | relURL }}">搜索</a>
+    <a href="{{ "about/" | relURL }}">关于</a>
+  </aside>
+
   <main class="hero">
     <h1 class="title">Aphrissa’s blog</h1>
     <p class="typed"><span id="typed"></span><span class="caret"></span></p>
@@ -238,6 +342,31 @@
     setTimeout(tick, 600);
   })();
 
+  (function () {
+    var btn = document.getElementById('hero-menu-btn');
+    var drawer = document.getElementById('hero-drawer');
+    var mask = document.getElementById('hero-mask');
+    if (!btn || !drawer) return;
+
+    function open() {
+      drawer.classList.add('open');
+      mask.classList.add('open');
+      document.body.classList.add('hero-menu-open');
+    }
+    function close() {
+      drawer.classList.remove('open');
+      mask.classList.remove('open');
+      document.body.classList.remove('hero-menu-open');
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      drawer.classList.contains('open') ? close() : open();
+    });
+    mask.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    drawer.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+    if (location.hash === '#menu') open();
+  })();
   /* ---------- 进入站点 ---------- */
   (function () {
     var target = '{{ "notes/" | relURL }}';
