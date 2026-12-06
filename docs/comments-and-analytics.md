@@ -13,7 +13,7 @@
 
 ### 2. 安装 giscus App
 
-打开 <https://github.com/apps/giscus> → Install → 选择你的仓库 `Aphirissa0422.github.io`。
+打开 <https://github.com/apps/giscus> → Install → 选择你的仓库 `Aphrissa0422.github.io`。
 
 ### 3. 拿两个 ID
 
@@ -21,7 +21,7 @@
 
 | 字段 | 填什么 |
 |---|---|
-| Repository | `Aphirissa0422/Aphirissa0422.github.io` |
+| Repository | `Aphrissa0422/Aphrissa0422.github.io` |
 | Discussion category | 选 `General`（或自己新建一个 `Comments`） |
 | Mapping | `pathname` |
 | Theme | 随便选，代码里会跟随站点深浅色 |
@@ -39,7 +39,7 @@ data-category-id="DIC_kwDOxxxxxxxx"
 
 ```toml
 [params.giscus]
-  repo = "Aphirissa0422/Aphirissa0422.github.io"
+  repo = "Aphrissa0422/Aphrissa0422.github.io"
   repoId = "R_kgDOxxxxxxx"
   category = "General"
   categoryId = "DIC_kwDOxxxxxxxx"
@@ -58,7 +58,7 @@ data-category-id="DIC_kwDOxxxxxxxx"
 ### 方案 A：Umami（推荐，轻量、隐私友好）
 
 1. 注册 <https://cloud.umami.is>（免费额度够个人博客）；
-2. Add website，填你的域名 `aphirissa0422.github.io`；
+2. Add website，填你的域名 `aphrissa0422.github.io`；
 3. 复制 **Website ID**（一串 UUID）；
 4. 写进配置：
 

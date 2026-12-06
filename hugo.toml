@@ -1,4 +1,4 @@
-baseURL = 'https://aphirissa0422.github.io/'
+baseURL = 'https://aphrissa0422.github.io/'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh'
 title = "Aphrissa's Blog"
@@ -43,13 +43,13 @@ enableGitInfo = false
 
   # ---- “建议修改”直达 GitHub ----
   [params.editPost]
-    URL = "https://github.com/Aphirissa0422/Aphirissa0422.github.io/edit/master/content/"
+    URL = "https://github.com/Aphrissa0422/Aphrissa0422.github.io/edit/master/content/"
     Text = "Suggest an edit"
 
   # ---- 社交图标 ----
   [[params.socialIcons]]
     name = "github"
-    url = "https://github.com/Aphirissa0422"
+    url = "https://github.com/Aphrissa0422"
   [[params.socialIcons]]
     name = "rss"
     url = "/index.xml"
@@ -66,7 +66,7 @@ enableGitInfo = false
   comments = true
 
   [params.giscus]
-    repo = "Aphirissa0422/Aphirissa0422.github.io"
+    repo = "Aphrissa0422/Aphrissa0422.github.io"
     repoId = ""
     category = "General"
     categoryId = ""

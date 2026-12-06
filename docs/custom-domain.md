@@ -5,7 +5,7 @@
 目前**没有独立域名**，站点地址是 GitHub Pages 的默认地址：
 
 ```
-https://aphirissa0422.github.io/
+https://aphrissa0422.github.io/
 ```
 
 这个地址本身是固定的、永久的，只是“不好看”。想要 `blog.example.com` 这种，需要**注册一个域名**——域名是付费/申请制，别人没法替你“凭空生成”。
@@ -35,11 +35,11 @@ https://aphirissa0422.github.io/
 ```json
 {
   "owner": {
-    "username": "Aphirissa0422",
+    "username": "Aphrissa0422",
     "email": "你的邮箱@example.com"
   },
   "records": {
-    "CNAME": "aphirissa0422.github.io"
+    "CNAME": "aphrissa0422.github.io"
   }
 }
 ```
@@ -53,7 +53,7 @@ scripts\set-domain.cmd aphirissa.is-a.dev
 
 5. GitHub 仓库 → Settings → Pages → Custom domain 填 `aphirissa.is-a.dev`，勾选 **Enforce HTTPS**
 
-> 注意：GitHub Pages 的 CNAME 要指向 `aphirissa0422.github.io`，**不要带仓库名**。
+> 注意：GitHub Pages 的 CNAME 要指向 `aphrissa0422.github.io`，**不要带仓库名**。
 
 ---
 
@@ -67,7 +67,7 @@ scripts\set-domain.cmd aphirissa.is-a.dev
 
 | 类型 | 名称 | 值 | TTL |
 |---|---|---|---|
-| CNAME | `blog`（或 `@` 表示根域名） | `aphirissa0422.github.io` | Auto |
+| CNAME | `blog`（或 `@` 表示根域名） | `aphrissa0422.github.io` | Auto |
 
 ### 2. 配置仓库
 
@@ -93,7 +93,7 @@ Settings → Pages → **Custom domain** 填 `blog.example.com` → Save → 等
 nslookup blog.example.com
 ```
 
-能看到指向 `aphirissa0422.github.io` 就对了。首次生效可能要几分钟到几小时。
+能看到指向 `aphrissa0422.github.io` 就对了。首次生效可能要几分钟到几小时。
 
 ---
 
