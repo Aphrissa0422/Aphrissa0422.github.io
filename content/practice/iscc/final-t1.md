@@ -37,14 +37,26 @@ def verify(signature, n, e, target):
     return True
 ```
 
-> 参数 `n` 待补（原文为代码块，未带过来）。
+### 参数
+
+```python
+n = 0xb9c124ca89a2bc8a79db015a46c5e30bd5f3914a41e15be5db7b45185659800382bb6ff315593a9efddcf44acd01518969b82ebae0aa42f47e53a1e81ae6bea5d1a90ffa62624d34fd165bf70626cde750e6fa9c2fc3d0042718fb003c739c407d9144f6ec2ea05479bd83983331bb996a84e6c786fb4c53dcaf2717cd93316539402b72e288b33f37fb24a8b3c2b4f7513875add5ba17eb8895981fd7906a4eb314051cd671bed6b5fac37bb6de418cc14afc218e9b46264d7bbe503e3608ed920976cdad49580b88a4a39104f1937b571dde51d9b3e0a78c3ee7066fc02311dcf0a4ae79e3b81be9f237d88769afb905fc482dcb5647aa2276038da0166fad
+e = 3
+target = b"CMD=LOGIN&USER=Admin&role=admin"
+
+# target 的 SHA-256 摘要（DER 编码的 DigestInfo）
+asn1 = bytes.fromhex(
+    "3031300d060960864801650304020105000420"
+    "04adac79091c50730eafe973208ee267087b30abacbd5c58abdd77f1f808990d"
+)
+```
 
 **说明**：标准 PKCS#1 v1.5 中，`2a` 标记与分隔符 `0x00` 之间的"填充串 PS"应为 `0xFF...FF`，但本实现并未对该填充串做任何校验（是否为 `0xFF`、长度是否足够）。
 
 <details class="solution">
 <summary>💡 思路与解答（点击展开）</summary>
 
-## 思路
+## 一、思路
 
 其实一开始是没有看懂的。
 
@@ -68,9 +80,33 @@ def verify(signature, n, e, target):
 
 至于为什么是向上取整——因为向上取整才能保证前缀（AI 音）。算了，这个肯定和计算机知识有关系。
 
-## exp
+## 二、构造
+
+目标编码就是三段拼起来：
+
+```
+00 || 01 || 00 || DigestInfo
+```
+
+- `00 01` 是验签代码检查的块类型；
+- 第二个 `00` 是分隔符（原文的 PS 填充串被整个省掉了，反正它不查）；
+- 后面接 target 的 `DigestInfo`。
+
+拼完只有 54 字节，而模长是 256 字节，所以要在**末尾补 0** 到 256 字节。补完开三次方，向上取整就是签名。
+
+## 三、exp
 
 ```python
+import gmpy2
+
+n = 0xb9c124ca89a2bc8a79db015a46c5e30bd5f3914a41e15be5db7b45185659800382bb6ff315593a9efddcf44acd01518969b82ebae0aa42f47e53a1e81ae6bea5d1a90ffa62624d34fd165bf70626cde750e6fa9c2fc3d0042718fb003c739c407d9144f6ec2ea05479bd83983331bb996a84e6c786fb4c53dcaf2717cd93316539402b72e288b33f37fb24a8b3c2b4f7513875add5ba17eb8895981fd7906a4eb314051cd671bed6b5fac37bb6de418cc14afc218e9b46264d7bbe503e3608ed920976cdad49580b88a4a39104f1937b571dde51d9b3e0a78c3ee7066fc02311dcf0a4ae79e3b81be9f237d88769afb905fc482dcb5647aa2276038da0166fad
+e = 3
+asn1 = bytes.fromhex(
+    "3031300d060960864801650304020105000420"
+    "04adac79091c50730eafe973208ee267087b30abacbd5c58abdd77f1f808990d"
+)
+
+key = b'\x00\x01\x00' + asn1
 print(key)
 
 keylen = (n.bit_length() + 7) // 8
@@ -84,7 +120,7 @@ print(signature)
 print(hex(signature))
 ```
 
-## 得到的结果
+## 四、得到的结果
 
 ```text
 b'\x00\x01\x00010\r\x06\t`\x86H\x01e\x03\x04\x02\x01\x05\x00\x04 \x04\xad\xacy\t\x1cPs\x0e\xaf\xe9s \x8e\xe2g\x08{0\xab\xac\xbd\\X\xab\xddw\xf1\xf8\x08\x99\r'
