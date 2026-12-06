@@ -1,38 +1,27 @@
-{{- /* 桌面端右侧目录（宽屏显示，可收起） */ -}}
-<aside id="sidebar" aria-label="站内目录">
+{{- /* 桌面端右侧资料卡（宽屏显示，不含目录树） */ -}}
+<aside id="sidebar" aria-label="About">
   <a class="sidebar-head" href="{{ "" | relURL }}">
     <img src="{{ "images/avatar.jpg" | relURL }}" alt="Aphrissa avatar">
     <h3>Aphrissa</h3>
-    <p>CTF player · Crypto</p>
+    <p>just do it</p>
   </a>
 
-  <nav class="nav-tree">
-    {{- range $i, $s := site.Sections }}
-    <details class="nav-group" data-key="sb-{{ $i }}" open>
-      <summary>
-        <span class="ng-title">{{ $s.Title }}</span>
-        <em>{{ len $s.RegularPagesRecursive }}</em>
-      </summary>
-      <ul class="ng-children">
-        <li><a href="{{ $s.RelPermalink }}">全部</a></li>
-        {{- range $s.Sections }}
-        <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a>
-        </li>
-        {{- end }}
-      </ul>
-    </details>
-    {{- end }}
+  <div class="sidebar-stats">
+    {{- $posts := where site.RegularPages "Section" "in" (slice "practice" "notes") }}
+    <div><span>{{ len $posts }}</span><em>文章</em></div>
+    <div><span>{{ len site.Taxonomies.tags }}</span><em>标签</em></div>
+    <div><span>{{ len site.Taxonomies.categories }}</span><em>分类</em></div>
+  </div>
 
-    <div class="nav-plain">
-      <a href="{{ "" | relURL }}">首页</a>
-      <a href="{{ "tags/" | relURL }}">标签</a>
-      <a href="{{ "archives/" | relURL }}">归档</a>
-      <a href="{{ "search/" | relURL }}">搜索</a>
-      <a href="{{ "about/" | relURL }}">关于</a>
-    </div>
-  </nav>
+  <div class="nav-plain">
+    <a href="{{ "tags/" | relURL }}">标签</a>
+    <a href="{{ "archives/" | relURL }}">归档</a>
+    <a href="{{ "search/" | relURL }}">搜索</a>
+    <a href="{{ "about/" | relURL }}">关于</a>
+  </div>
 </aside>
+
+{{- /* 移动端：抽屉式目录（可收起） */ -}}
 
 {{- /* 移动端：抽屉式目录（可收起） */ -}}
 <button id="drawer-btn" class="drawer-btn" aria-label="打开目录" aria-expanded="false" aria-controls="drawer">

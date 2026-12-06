@@ -69,7 +69,7 @@
     display: block;
     position: fixed;
     top: 110px;
-    right: max(24px, calc(50vw - 624px));
+    right: 26px;
     width: 210px;
     padding: 18px 16px;
     border: 1px solid var(--border);
@@ -865,4 +865,45 @@ html[data-theme="dark"] {
   margin-top: 4px;
   color: var(--secondary);
   font-size: .74rem;
+}
+
+/* 桌面右侧资料卡 */
+#sidebar {
+  text-align: center;
+}
+
+#sidebar .sidebar-head {
+  display: block;
+  text-decoration: none;
+}
+
+#sidebar .sidebar-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 12px 0 10px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+}
+
+#sidebar .sidebar-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#sidebar .sidebar-stats span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+#sidebar .sidebar-stats em {
+  font-style: normal;
+  font-size: .7rem;
+  color: var(--secondary);
+}
+
+#sidebar .nav-plain {
+  justify-content: center;
 }
