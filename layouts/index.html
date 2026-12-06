@@ -72,18 +72,20 @@
     z-index:3;
     display:flex;
     flex-wrap:wrap;
-    gap:18px;
+    gap:26px;
     justify-content:flex-end;
     max-width:70vw;
-    font-size:.85rem;
+    font-size:1rem;
+    line-height:1.4;
   }
   .entry-nav a{
-    color:var(--dim);
+    color:var(--fg);
+    opacity:.88;
     text-decoration:none;
-    transition:color .2s ease;
+    transition:opacity .2s ease;
     white-space:nowrap;
   }
-  .entry-nav a:hover{color:var(--fg);}
+  .entry-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px;}
   @media (max-width:640px){
     .entry-nav{top:auto; bottom:16vh; left:0; right:0; justify-content:center; gap:14px; max-width:none;}
   }
