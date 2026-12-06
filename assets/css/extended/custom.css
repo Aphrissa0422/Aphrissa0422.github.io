@@ -947,3 +947,8 @@ html[data-theme="light"] body:not(.list)::before {
     opacity: .26;
   }
 }
+/* 侧边栏头像居中 */
+#sidebar img {
+  display: block;
+  margin: 0 auto;
+}
