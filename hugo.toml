@@ -65,9 +65,9 @@ enableGitInfo = false
 
   [params.giscus]
     repo = "Aphrissa0422/Aphrissa0422.github.io"
-    repoId = ""
+    repoId = "R_kgDOWI35dw"
     category = "General"
-    categoryId = ""
+    categoryId = "DIC_kwDOWI35d84DMzX_"
     mapping = "pathname"
     reactionsEnabled = "1"
     inputPosition = "bottom"
