@@ -11,7 +11,7 @@ ShowShareButtons: false
 
 一名普通的密码学学生。
 
-平时打打 CTF，主要在做 Crypto，偶尔被 Pwn 和 Misc 按在地上摩擦。
+平时打打 CTF，主要在做 Crypto。
 
 ## 这个博客放什么
 
