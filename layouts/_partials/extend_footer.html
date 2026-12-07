@@ -52,23 +52,18 @@
         <li><a href="{{ $s.RelPermalink }}">全部</a></li>
         {{- range $s.Sections }}
         <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPagesRecursive }}</em></a>
-          {{- with .Sections }}
-          <ul class="ng-children ng-children-2">
-            {{- range . }}
-            <li>
-              <details class="nav-group nav-group-3">
-                <summary><span class="ng-title">{{ .Title }}</span><em>{{ len .RegularPages }}</em></summary>
-                <ul class="ng-children">
-                  <li><a href="{{ .RelPermalink }}">全部</a></li>
-                  {{- range .RegularPages }}
-                  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-                  {{- end }}
-                </ul>
-              </details>
-            </li>
-            {{- end }}
-          </ul>
+          {{- if .Sections }}
+          <details class="nav-group nav-group-2" open>
+            <summary><span class="ng-title">{{ .Title }}</span><em>{{ len .RegularPagesRecursive }}</em></summary>
+            <ul class="ng-children">
+              <li><a href="{{ .RelPermalink }}">全部</a></li>
+              {{- range .Sections }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
+              {{- end }}
+            </ul>
+          </details>
+          {{- else }}
+          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a>
           {{- end }}
         </li>
         {{- end }}

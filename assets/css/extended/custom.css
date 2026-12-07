@@ -1163,3 +1163,34 @@ html::after {
   animation-duration: .45s;
   animation-timing-function: cubic-bezier(.22,.61,.36,1);
 }
+
+/* 二级目录：可收放（Python工具等） */
+.nav-group-2 {
+  margin: 2px 0;
+}
+
+.nav-group-2 > summary {
+  padding: 6px 8px;
+  font-weight: 500;
+  font-size: .86rem;
+  color: var(--secondary);
+  border-radius: 6px;
+}
+
+.nav-group-2 > summary:hover {
+  background: var(--entry);
+}
+
+.nav-group-2[open] > summary {
+  color: var(--primary);
+}
+
+.nav-group-2 .ng-children {
+  margin: 2px 0 4px 14px;
+  padding-left: 10px;
+}
+
+.nav-group-2 .ng-children a {
+  font-size: .82rem;
+  padding: 5px 8px;
+}
