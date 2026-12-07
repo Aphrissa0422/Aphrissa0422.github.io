@@ -275,3 +275,14 @@
 .drawer-links a:hover {
   background: var(--entry);
 }
+
+/* 抽屉底部整行入口 */
+.drawer-links-footer {
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.drawer-links-footer a:first-child {
+  border-top: 0;
+}
