@@ -6,6 +6,18 @@
 <title>Aphrissa’s blog</title>
 <meta name="description" content="Notes on CTF, cryptography, and the occasional rabbit hole.">
 <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+  {{- $theme_vars := (resources.Get "css/core/theme-vars.css") }}
+  {{- $reset := (resources.Get "css/core/reset.css") }}
+  {{- $media := (resources.Get "css/core/zmedia.css") }}
+  {{- $license_css := (resources.Get "css/core/license.css") }}
+  {{- $common := (resources.Match "css/common/*.css") | resources.Concat "assets/css/common.css" }}
+  {{- $chroma_styles := (resources.Get "css/includes/chroma-styles.css") }}
+  {{- $chroma_mod := (resources.Get "css/includes/chroma-mod.css") }}
+  {{- $core := (slice $theme_vars $reset $common $chroma_styles $chroma_mod $media) | resources.Concat "assets/css/landing-core.css" | resources.Minify }}
+  {{- $extended := (resources.Match "css/extended/*.css") | resources.Concat "assets/css/extended.css" | resources.Minify }}
+  {{- $sheet := (slice $license_css $core $extended) | resources.Concat "assets/css/landing.css" | fingerprint }}
+  <link crossorigin="anonymous" href="{{ $sheet.RelPermalink }}" integrity="{{ $sheet.Data.Integrity }}" rel="stylesheet">
+
 <style>
   :root{
     --bg:#1d1e20;
@@ -491,27 +503,60 @@
     transition:opacity .2s ease, transform .2s ease, border-color .2s ease;
   }
   .theme-toggle:hover{opacity:1; transform:rotate(18deg); border-color:var(--fg);}
+
+  /* ===== 站内 header 在首页的适配 ===== */
+  .header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:6;
+    background:transparent;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    transform:none;
+  }
+  .header .logo a,
+  .header .menu a span,
+  .header .theme-toggle{
+    color:var(--fg);
+    opacity:.92;
+  }
+  .header .menu a:hover span{opacity:1;text-decoration:underline;text-underline-offset:4px;}
+  @media (max-width:1240px){
+    .header .logo a{font-size:20px;}
+  }
+  @media (max-width:1100px){
+    .header .header-search{display:none;}
+  }
+  @media (max-width:980px){
+    .header .logo a{font-size:18px;}
+  }
+  @media (max-width:768px){
+    .header{padding-left:60px;}
+  }
+  .header .mobile-search-btn{
+    border-color:rgba(255,255,255,.25);
+    color:var(--fg);
+  }
+
+  /* 首页不重复叠背景层（首页有自己的 .bg） */
+  body::before,
+  body::after,
+  html::after,
+  html::before {
+    display: none !important;
+  }
+  /* 站内 header 的滚动底色在首页不需要 */
+  .header.header-scrolled {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 </style>
 </head>
 <body>
   <div class="bg"></div>
 
-  <header class="landing-bar">
-    <div class="lb-inner">
-    <div class="lb-brand">
-      <a class="lb-logo" href="{{ "" | relURL }}">Aphrissa's Blog</a>
-      <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
-    </div>
-    <nav class="entry-nav">
-      {{- range site.Menus.main }}
-      <a href="{{ .URL | relURL }}">{{ .Name }}</a>
-      {{- end }}
-    </nav>
-    <div class="lb-right">
-      <button id="lb-search" class="lb-search" type="button">搜索…</button>
-    </div>
-    </div>
-  </header>
+  {{- partial "header.html" . -}}
 
   <div id="gsearch" class="gsearch" hidden>
     <div class="gsearch-box" role="dialog" aria-label="站内搜索">
