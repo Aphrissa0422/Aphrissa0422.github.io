@@ -370,50 +370,62 @@
     </div>
   </div>
 
-  <button id="hero-menu-btn" class="hero-menu-btn" aria-label="打开目录">
+  <button id="hero-menu-btn" class="drawer-btn" aria-label="打开目录" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 
-  <div id="hero-mask" class="hero-mask"></div>
+  <div id="hero-mask" class="drawer-mask" hidden></div>
 
-  <aside id="hero-drawer" class="hero-drawer">
-    <a href="{{ "" | relURL }}">首页</a>
-    <a href="{{ "latest/" | relURL }}">最新</a>
+  <aside id="hero-drawer" class="drawer" aria-hidden="true">
+    <button class="drawer-close" id="hero-close" aria-label="关闭目录">×</button>
 
-    {{- range $i, $s := site.Sections }}
-    <details class="nav-group" data-key="hm-{{ $i }}" open>
-      <summary>
-        <span class="ng-title">{{ $s.Title }}</span>
-        <em>{{ len $s.RegularPagesRecursive }}</em>
-      </summary>
-      <ul class="ng-children">
-        <li><a href="{{ $s.RelPermalink }}">全部</a></li>
-        {{- range $s.Sections }}
-        <li>
-          {{- if .Sections }}
-          <details class="nav-group nav-group-2" data-key="l2-{{ .Title }}">
-            <summary><span class="ng-title">{{ .Title }}</span><em>{{ len .RegularPagesRecursive }}</em></summary>
-            <ul class="ng-children">
-              <li><a href="{{ .RelPermalink }}">全部</a></li>
-              {{- range .Sections }}
-              <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
-              {{- end }}
-            </ul>
-          </details>
-          {{- else }}
-          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a>
+    <div class="drawer-head">
+      <img src="{{ "images/avatar.jpg" | relURL }}" alt="">
+      <div>
+        <strong>Aphrissa</strong>
+        <span>CTF player · Crypto</span>
+      </div>
+    </div>
+
+    <nav class="drawer-nav">
+      {{- range $i, $s := site.Sections }}
+      <details class="nav-group" data-key="hm-{{ $i }}" open>
+        <summary>
+          <span class="ng-title">{{ $s.Title }}</span>
+          <em>{{ len $s.RegularPagesRecursive }}</em>
+        </summary>
+        <ul class="ng-children">
+          <li><a href="{{ $s.RelPermalink }}">全部</a></li>
+          {{- range $s.Sections }}
+          <li>
+            {{- if .Sections }}
+            <details class="nav-group nav-group-2" data-key="hm2-{{ .Title }}">
+              <summary><span class="ng-title">{{ .Title }}</span><em>{{ len .RegularPagesRecursive }}</em></summary>
+              <ul class="ng-children">
+                <li><a href="{{ .RelPermalink }}">全部</a></li>
+                {{- range .Sections }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
+                {{- end }}
+              </ul>
+            </details>
+            {{- else }}
+            <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a>
+            {{- end }}
+          </li>
           {{- end }}
-        </li>
-        {{- end }}
-      </ul>
-    </details>
-    {{- end }}
+        </ul>
+      </details>
+      {{- end }}
 
-    <div class="hd-label">更多</div>
-    <a href="{{ "tags/" | relURL }}">标签</a>
-    <a href="{{ "archives/" | relURL }}">归档</a>
-    <a href="{{ "search/" | relURL }}">搜索</a>
-    <a href="{{ "about/" | relURL }}">关于我</a>
+      <div class="drawer-group drawer-simple">
+        <a href="{{ "" | relURL }}">首页</a>
+        <a href="{{ "latest/" | relURL }}">最新</a>
+        <a href="{{ "tags/" | relURL }}">标签</a>
+        <a href="{{ "archives/" | relURL }}">归档</a>
+        <a href="#" data-gsearch-open>搜索</a>
+        <a href="{{ "about/" | relURL }}">关于我</a>
+      </div>
+    </nav>
   </aside>
 
   <main class="hero">
@@ -479,19 +491,29 @@
 
     function open() {
       drawer.classList.add('open');
-      mask.classList.add('open');
+      mask.hidden = false;
+      requestAnimationFrame(function () { mask.classList.add('open'); });
       document.body.classList.add('hero-menu-open');
+      document.body.classList.add('drawer-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
     }
     function close() {
       drawer.classList.remove('open');
       mask.classList.remove('open');
       document.body.classList.remove('hero-menu-open');
+      document.body.classList.remove('drawer-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      setTimeout(function () { mask.hidden = true; }, 280);
     }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       drawer.classList.contains('open') ? close() : open();
     });
     mask.addEventListener('click', close);
+    var heroClose = document.getElementById('hero-close');
+    if (heroClose) heroClose.addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     drawer.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
     if (location.hash === '#menu') open();
