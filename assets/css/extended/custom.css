@@ -967,7 +967,7 @@ html[data-theme="light"] body:not(.list)::before {
 }
 /* ===== 背景统一：与首页同一张图 + 同一层蒙版，切换时不跳动 ===== */
 body::before {
-  background: url("/images/hero.jpg") center center / cover no-repeat !important;
+  background: url("/images/hero-1600.jpg") center center / cover no-repeat !important;
   background-attachment: scroll !important;
   opacity: 1 !important;
 }
