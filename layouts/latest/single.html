@@ -1,0 +1,29 @@
+{{- define "main" }}
+
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+</header>
+
+<div class="latest-grid">
+  {{- range site.Sections }}
+  {{- $pages := first 5 .RegularPagesRecursive.ByDate.Reverse }}
+  <section class="latest-card">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{- if $pages }}
+    <ul class="latest-list">
+      {{- range $pages }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <time>{{ .Date.Format "01月02日" }}</time>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="latest-empty">还没有内容。</p>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+
+{{- end }}

@@ -17,7 +17,7 @@
     <a href="{{ "tags/" | relURL }}">标签</a>
     <a href="{{ "archives/" | relURL }}">归档</a>
     <a href="{{ "search/" | relURL }}">搜索</a>
-    <a href="{{ "about/" | relURL }}">关于</a>
+    <a href="{{ "about/" | relURL }}">关于我</a>
   </div>
 </aside>
 
@@ -52,7 +52,14 @@
         <li><a href="{{ $s.RelPermalink }}">全部</a></li>
         {{- range $s.Sections }}
         <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a>
+          <a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPagesRecursive }}</em></a>
+          {{- with .Sections }}
+          <ul class="ng-children ng-children-2">
+            {{- range . }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
         </li>
         {{- end }}
       </ul>
@@ -64,7 +71,7 @@
       <a href="{{ "tags/" | relURL }}">标签</a>
       <a href="{{ "archives/" | relURL }}">归档</a>
       <a href="#" data-gsearch-open>搜索</a>
-      <a href="{{ "about/" | relURL }}">关于</a>
+      <a href="{{ "about/" | relURL }}">关于我</a>
     </div>
   </nav>
 </aside>

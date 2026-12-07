@@ -456,7 +456,15 @@
       <ul class="ng-children">
         <li><a href="{{ $s.RelPermalink }}">全部</a></li>
         {{- range $s.Sections }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPagesRecursive }}</em></a>
+          {{- with .Sections }}
+          <ul class="ng-children ng-children-2">
+            {{- range . }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+        </li>
         {{- end }}
       </ul>
     </details>
@@ -466,7 +474,7 @@
     <a href="{{ "tags/" | relURL }}">标签</a>
     <a href="{{ "archives/" | relURL }}">归档</a>
     <a href="{{ "search/" | relURL }}">搜索</a>
-    <a href="{{ "about/" | relURL }}">关于</a>
+    <a href="{{ "about/" | relURL }}">关于我</a>
   </aside>
 
   <main class="hero">
@@ -551,7 +559,7 @@
   })();
   /* ---------- 进入站点 ---------- */
   (function () {
-    var target = '{{ "notes/" | relURL }}';
+    var target = '{{ "latest/" | relURL }}';
     var entered = false;
     function enter() {
       if (entered) return;

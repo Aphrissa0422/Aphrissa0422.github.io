@@ -1,3 +1,3 @@
 ---
-title: "手搓数学定理"
+title: "纯Python工具库"
 ---
