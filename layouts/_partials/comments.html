@@ -15,13 +15,19 @@
           data-input-position="{{ .inputPosition | default "bottom" }}"
           data-theme="preferred_color_scheme"
           data-lang="{{ .lang | default "zh-CN" }}"
-          data-loading="lazy"
           crossorigin="anonymous"
           async>
   </script>
+
+  {{- /* 加载失败时的兜底提示（第三方存储被浏览器拦截、网络不通等） */ -}}
+  <p class="comments-fallback" id="comments-fallback" hidden>
+    评论加载失败了。你可以
+    <a href="https://github.com/{{ .repo }}/discussions" target="_blank" rel="noopener">前往 GitHub 讨论区</a>
+    参与讨论，或检查浏览器是否拦截了第三方存储。
+  </p>
 </div>
 <script>
-  /* 让 giscus 跟随站点的深/浅色切换 */
+  /* 让 giscus 跟随站点的深/浅色切换 + 加载兜底 */
   (function () {
     function currentTheme() {
       var t = document.documentElement.getAttribute('data-theme');
@@ -37,7 +43,25 @@
         'https://giscus.app'
       );
     }
-    document.addEventListener('DOMContentLoaded', sync);
+
+    var loaded = false;
+    window.addEventListener('message', function (e) {
+      if (e.origin === 'https://giscus.app' && !loaded) {
+        loaded = true;
+        var fb = document.getElementById('comments-fallback');
+        if (fb) fb.hidden = true;
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      sync();
+      /* 8 秒内没有收到 giscus 的回调，就显示兜底 */
+      setTimeout(function () {
+        var fb = document.getElementById('comments-fallback');
+        if (!loaded && fb) fb.hidden = false;
+      }, 8000);
+    });
+
     new MutationObserver(sync).observe(document.documentElement, {
       attributes: true, attributeFilter: ['data-theme']
     });
