@@ -1,9 +1,10 @@
-{{- /* 数学公式 KaTeX */ -}}
-{{ if or .Params.math .Site.Params.math }}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.post-content') || document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
-{{ end }}
+{{- /* 数学公式 KaTeX（自托管，避免 CDN 被墙导致公式不渲染） */ -}}
+{{- if or .Params.math site.Params.math }}
+<link rel="stylesheet" href="{{ "vendor/katex/katex.min.css" | relURL }}">
+<script defer src="{{ "vendor/katex/katex.min.js" | relURL }}"></script>
+<script defer src="{{ "vendor/katex/contrib/auto-render.min.js" | relURL }}"
+  onload="renderMathInElement(document.querySelector('.post-content') || document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\(', right: '\)', display: false}, {left: '\[', right: '\]', display: true}]});"></script>
+{{- end }}
 
 {{- /* 访问统计：不蒜子（零配置） */ -}}
 {{- if and site.Params.busuanzi site.Params.busuanzi.enable }}
