@@ -391,7 +391,7 @@
         {{- range $s.Sections }}
         <li>
           {{- if .Sections }}
-          <details class="nav-group nav-group-2" open>
+          <details class="nav-group nav-group-2" data-key="l2-{{ .Title }}">
             <summary><span class="ng-title">{{ .Title }}</span><em>{{ len .RegularPagesRecursive }}</em></summary>
             <ul class="ng-children">
               <li><a href="{{ .RelPermalink }}">全部</a></li>
