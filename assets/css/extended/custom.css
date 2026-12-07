@@ -160,17 +160,6 @@
   font-size: 0.9rem;
   color: var(--secondary);
 }
-/* ===== 全站淡背景图：只在留白处隐约可见，不压正文 ===== */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: url("/images/hero.jpg") center center / cover no-repeat fixed;
-  opacity: .22;
-  pointer-events: none;
-}
-
 .header,
 .main,
 .footer,
@@ -201,14 +190,7 @@ body::before {
 
 /* ===== 移动端性能优化 ===== */
 @media (max-width: 900px) {
-  /* fixed 背景在手机上会触发大量重绘，换成滚动 + 小图 */
-  body::before {
-    background-image: url("/images/hero-small.jpg");
-    background-attachment: scroll;
-    opacity: .22;
-  }
-
-  /* 关掉卡片的 hover 位移、阴影过渡 */
+    /* 关掉卡片的 hover 位移、阴影过渡 */
   .subsection-card {
     transition: none;
   }
