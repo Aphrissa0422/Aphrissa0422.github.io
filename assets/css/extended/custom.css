@@ -949,9 +949,14 @@ html[data-theme="light"] body:not(.list)::before {
 }
 /* ===== 背景统一：与首页同一张图 + 同一层蒙版，切换时不跳动 ===== */
 body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   background: url("/images/hero-1600.jpg") center center / cover no-repeat !important;
   background-attachment: scroll !important;
   opacity: 1 !important;
+  pointer-events: none;
 }
 
 /* 蒙版压暗，效果等同首页的 veil */
