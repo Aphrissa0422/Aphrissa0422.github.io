@@ -1118,3 +1118,61 @@ html::after {
   font-size: .8rem;
   opacity: .92;
 }
+
+/* ===== 窄屏压缩导航，避免换行 ===== */
+@media (max-width: 1240px) {
+  .header-nav {
+    column-gap: 10px;
+  }
+  .menu {
+    column-gap: 12px;
+  }
+  #menu li a span {
+    font-size: .9rem;
+  }
+  .logo a {
+    font-size: 20px;
+  }
+  #hsearch-input {
+    width: 110px;
+  }
+}
+
+@media (max-width: 980px) {
+  .menu {
+    column-gap: 8px;
+  }
+  #menu li a span {
+    font-size: .84rem;
+  }
+  .logo a {
+    font-size: 18px;
+  }
+}
+
+/* 三级目录：可收缩样式 */
+.nav-group-3 > summary {
+  padding: 5px 8px;
+  font-weight: 500;
+  font-size: .82rem;
+  color: var(--secondary);
+}
+
+.nav-group-3[open] > summary {
+  color: var(--primary);
+}
+
+.nav-group-3 .ng-children {
+  margin-left: 10px;
+}
+
+/* ===== 跨页过渡：浏览器原生视图过渡，柔化页面切换 ===== */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.22,.61,.36,1);
+}

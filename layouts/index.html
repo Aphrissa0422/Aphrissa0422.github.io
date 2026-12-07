@@ -124,6 +124,87 @@
     padding:0; font-size:1.1rem; line-height:1;
     color:var(--dim); background:transparent; border:0; border-radius:50%; cursor:pointer;
   }
+
+  /* 与站内顶栏同样的行高盒模型，避免切换时上下跳动 */
+  .lb-inner{align-items:flex-start;}
+  .lb-logo{line-height:60px;}
+  .landing-bar .entry-nav a{line-height:60px;}
+  .landing-bar #theme-toggle{margin-top:15px;}
+  .landing-bar .lb-right{align-items:flex-start;}
+  .landing-bar .lb-search{margin-top:14px;}
+
+  /* logo 与主题按钮成组，间距对齐站内 .logo */
+  .lb-brand{
+    display:flex;
+    align-items:center;
+    column-gap:.55rem;
+    line-height:60px;
+    flex:0 0 auto;
+  }
+  .landing-bar .entry-nav{margin-left:0 !important;}
+  .landing-bar #theme-toggle{margin-top:0 !important;}
+
+
+/* ===== 跨页过渡：浏览器原生视图过渡，柔化页面切换 ===== */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.22,.61,.36,1);
+}
+  /* 与站内同一套字体栈，保证 logo 宽度一致 */
+  .lb-logo,
+  .landing-bar .entry-nav a,
+  .lb-search,
+  .landing-bar #theme-toggle{
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC",
+      "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN",
+      "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
+      "Droid Sans Fallback", "WenQuanYi Micro Hei",
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, sans-serif !important;
+  }
+  /* ===== 顶栏位置：与站内完全一致（覆盖前面的规则） ===== */
+  .landing-bar .entry-nav{
+    margin-left:24px !important;
+    margin-right:0 !important;
+    gap:24px;
+    flex-wrap:nowrap;
+  }
+  .landing-bar .lb-right{
+    margin-left:auto !important;
+  }
+  @media (max-width:1240px){
+    .landing-bar .entry-nav{gap:12px !important;margin-left:10px !important;font-size:.9rem !important;}
+    .lb-logo{font-size:20px !important;}
+    .lb-search{width:110px !important;}
+  }
+  @media (max-width:1100px){
+    .landing-bar .lb-search{display:none !important;}
+  }
+  @media (max-width:980px){
+    .landing-bar .entry-nav{gap:8px !important;margin-left:8px !important;font-size:.84rem !important;}
+    .lb-logo{font-size:18px !important;}
+  }
+  /* 与站内顶栏同步的响应式规则 */
+  .landing-bar .entry-nav{flex-wrap:nowrap;}
+
+  @media (max-width: 1240px){
+    .landing-bar .entry-nav{gap:12px;font-size:.9rem;margin-right:12px;}
+    .lb-logo{font-size:20px;}
+    .lb-search{width:110px;}
+  }
+  @media (max-width: 1100px){
+    .landing-bar .lb-search{display:none;}
+  }
+  @media (max-width: 980px){
+    .landing-bar .entry-nav{gap:8px;font-size:.84rem;margin-right:8px;}
+    .lb-logo{font-size:18px;}
+  }
+
   /* 首页顶栏：与站内一致 */
   .landing-bar{
     position:fixed;
@@ -183,7 +264,7 @@
   }
   .lb-right + *{margin-left:0;}
 
-  @media (max-width:900px){
+  @media (max-width:768px){
     .landing-bar{padding:12px 14px 12px 64px;gap:12px;}
     .lb-logo{font-size:1.05rem;}
     .entry-nav{display:none;}
@@ -417,8 +498,10 @@
 
   <header class="landing-bar">
     <div class="lb-inner">
-    <a class="lb-logo" href="{{ "" | relURL }}">Aphrissa's Blog</a>
+    <div class="lb-brand">
+      <a class="lb-logo" href="{{ "" | relURL }}">Aphrissa's Blog</a>
       <button id="theme-toggle" class="theme-toggle" aria-label="切换深浅色" title="切换深浅色">☀</button>
+    </div>
     <nav class="entry-nav">
       {{- range site.Menus.main }}
       <a href="{{ .URL | relURL }}">{{ .Name }}</a>
@@ -446,6 +529,7 @@
 
   <aside id="hero-drawer" class="hero-drawer">
     <a href="{{ "" | relURL }}">首页</a>
+    <a href="{{ "latest/" | relURL }}">最新</a>
 
     {{- range $i, $s := site.Sections }}
     <details class="nav-group" data-key="hm-{{ $i }}" open>
@@ -460,7 +544,17 @@
           {{- with .Sections }}
           <ul class="ng-children ng-children-2">
             {{- range . }}
-            <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
+            <li>
+              <details class="nav-group nav-group-3">
+                <summary><span class="ng-title">{{ .Title }}</span><em>{{ len .RegularPages }}</em></summary>
+                <ul class="ng-children">
+                  <li><a href="{{ .RelPermalink }}">全部</a></li>
+                  {{- range .RegularPages }}
+                  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                  {{- end }}
+                </ul>
+              </details>
+            </li>
             {{- end }}
           </ul>
           {{- end }}

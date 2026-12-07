@@ -56,7 +56,17 @@
           {{- with .Sections }}
           <ul class="ng-children ng-children-2">
             {{- range . }}
-            <li><a href="{{ .RelPermalink }}">{{ .Title }}<em>{{ len .RegularPages }}</em></a></li>
+            <li>
+              <details class="nav-group nav-group-3">
+                <summary><span class="ng-title">{{ .Title }}</span><em>{{ len .RegularPages }}</em></summary>
+                <ul class="ng-children">
+                  <li><a href="{{ .RelPermalink }}">全部</a></li>
+                  {{- range .RegularPages }}
+                  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                  {{- end }}
+                </ul>
+              </details>
+            </li>
             {{- end }}
           </ul>
           {{- end }}
@@ -68,6 +78,7 @@
 
     <div class="drawer-group drawer-simple">
       <a href="{{ "" | relURL }}">首页</a>
+      <a href="{{ "latest/" | relURL }}">最新</a>
       <a href="{{ "tags/" | relURL }}">标签</a>
       <a href="{{ "archives/" | relURL }}">归档</a>
       <a href="#" data-gsearch-open>搜索</a>
