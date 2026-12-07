@@ -49,6 +49,10 @@ jobs:
         run: |
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Build search index (Pagefind)
+        run: |
+          npx -y pagefind@latest --site public
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

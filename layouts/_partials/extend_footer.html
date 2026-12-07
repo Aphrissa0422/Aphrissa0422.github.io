@@ -42,7 +42,12 @@
   </div>
 
   <nav class="drawer-nav">
-    {{- range $i, $s := site.Sections }}
+  <div class="drawer-links">
+      <a href="{{ "" | relURL }}">首页</a>
+      <a href="{{ "latest/" | relURL }}">最新</a>
+    </div>
+
+        {{- range $i, $s := site.Sections }}
     <details class="nav-group" data-key="dr-{{ $i }}" open>
       <summary>
         <span class="ng-title">{{ $s.Title }}</span>
@@ -72,8 +77,6 @@
     {{- end }}
 
     <div class="drawer-group drawer-simple">
-      <a href="{{ "" | relURL }}">首页</a>
-      <a href="{{ "latest/" | relURL }}">最新</a>
       <a href="{{ "tags/" | relURL }}">标签</a>
       <a href="{{ "archives/" | relURL }}">归档</a>
       <a href="#" data-gsearch-open>搜索</a>
@@ -175,10 +178,26 @@
       overlay.hidden = true;
       document.body.classList.remove('gsearch-open');
     }
-    function render(q) {
-      q = (q || '').trim().toLowerCase();
-      if (!data) return;
-      if (!q) { list.innerHTML = '<li class="gs-empty">输入关键词开始搜索</li>'; return; }
+    var pf = null;
+
+    function loadPagefind() {
+      return new Promise(function (resolve) {
+        if (pf !== null) return resolve(pf);
+        import('/pagefind/pagefind.js').then(function (mod) {
+          pf = mod;
+          var p = mod.options ? mod.options({}) : Promise.resolve();
+          p.then(function () { resolve(mod); }).catch(function () { resolve(mod); });
+        }).catch(function () { pf = false; resolve(false); });
+      });
+    }
+
+    function legacyRender(q) {
+      if (!data) {
+        fetch('/index.json').then(function (r) { return r.json(); }).then(function (d) {
+          data = d; legacyRender(q);
+        }).catch(function () {});
+        return;
+      }
       var hits = data.filter(function (it) {
         return (it.title || '').toLowerCase().indexOf(q) >= 0 ||
                (it.content || '').toLowerCase().indexOf(q) >= 0;
@@ -187,6 +206,23 @@
       list.innerHTML = hits.map(function (it) {
         return '<li><a href="' + it.permalink + '">' + it.title + '</a></li>';
       }).join('');
+    }
+
+    function render(q) {
+      q = (q || '').trim();
+      if (!q) { list.innerHTML = '<li class="gs-empty">输入关键词开始搜索</li>'; return; }
+      var legacy = function () { legacyRender(q.toLowerCase()); };
+      loadPagefind().then(function (mod) {
+        if (!mod) return legacy();
+        mod.search(q).then(function (res) {
+          return Promise.all(res.results.slice(0, 8).map(function (r) { return r.data(); }));
+        }).then(function (items) {
+          if (!items.length) { list.innerHTML = '<li class="gs-empty">没有找到相关内容</li>'; return; }
+          list.innerHTML = items.map(function (d) {
+            return '<li><a href="' + d.url + '">' + (d.meta && d.meta.title ? d.meta.title : d.url) + '</a></li>';
+          }).join('');
+        }).catch(legacy);
+      });
     }
 
     input.addEventListener('input', function () { render(input.value); });
@@ -228,9 +264,17 @@
         .catch(function () { loading = false; });
     }
 
-    function render() {
+    var pf = null;
+    function loadPF() {
+      return new Promise(function (resolve) {
+        if (pf !== null) return resolve(pf);
+        import('/pagefind/pagefind.js').then(function (m) { pf = m; resolve(m); })
+          .catch(function () { pf = false; resolve(false); });
+      });
+    }
+
+    function legacyRender() {
       var q = input.value.trim().toLowerCase();
-      if (!q) { list.hidden = true; return; }
       var hits = (data || []).filter(function (it) {
         return (it.title || '').toLowerCase().indexOf(q) >= 0 ||
                (it.content || '').toLowerCase().indexOf(q) >= 0;
@@ -239,6 +283,24 @@
         ? hits.map(function (it) { return '<li><a href="' + it.permalink + '">' + it.title + '</a></li>'; }).join('')
         : '<li class="hs-empty">没有找到</li>';
       list.hidden = false;
+    }
+
+    function render() {
+      var q = input.value.trim();
+      if (!q) { list.hidden = true; return; }
+      loadPF().then(function (mod) {
+        if (!mod) return load(legacyRender);
+        mod.search(q).then(function (res) {
+          return Promise.all(res.results.slice(0, 8).map(function (r) { return r.data(); }));
+        }).then(function (items) {
+          list.innerHTML = items.length
+            ? items.map(function (d) {
+                return '<li><a href="' + d.url + '">' + (d.meta && d.meta.title ? d.meta.title : d.url) + '</a></li>';
+              }).join('')
+            : '<li class="hs-empty">没有找到</li>';
+          list.hidden = false;
+        }).catch(function () { load(legacyRender); });
+      });
     }
 
     input.addEventListener('focus', function () { load(render); });
